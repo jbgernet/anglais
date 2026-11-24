@@ -1,11 +1,11 @@
 // Service worker : l'app s'ouvre même sans connexion (dernière version connue).
 // Réseau d'abord, pour toujours avoir le dernier contenu ; cache si hors connexion.
-const CACHE = 'anglais-v1';
+const CACHE = 'anglais-v2';
 const SHELL = [
-  './', 'index.html', 'css/app.css?v=1', 'js/main.js?v=1',
+  './', 'index.html', 'css/app.css?v=2', 'js/main.js?v=2',
   'js/util.js', 'js/data.js', 'js/store.js', 'js/sync.js', 'js/speech.js',
   'js/itemview.js', 'js/exercises.js', 'js/speak.js', 'js/views.js',
-  'data/lessons/index.json', 'data/fluency.json', 'data/legacy-ids.json',
+  'data/lessons/index.json', 'data/chapters.json', 'data/fluency.json', 'data/legacy-ids.json',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
 ];
 

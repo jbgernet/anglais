@@ -1,6 +1,6 @@
 // Exercices : choix de la source, puis séries de questions de difficulté croissante.
 
-import { DB, pool, lessonName } from './data.js';
+import { DB, pool, chapterName } from './data.js';
 import { S, status, isDue, box, priRank, grade, hasPri, counts, saveSettings, STATUS_LABEL } from './store.js';
 import { el, button, link, clear, shuffle, cap1, exNode, formOf, canon, chipGroup, selectField, announce, plural } from './util.js';
 import { speak, speakBtn, tts } from './speech.js';
@@ -34,7 +34,7 @@ const SRC = [
 function cfg() {
   return {
     src: S.settings.exSrc || 'vocab',
-    lesson: Number(S.settings.exLesson) || 0,
+    chapter: Number(S.settings.exChapter) || 0,
     size: Number(S.settings.size) || 10,
   };
 }
@@ -45,7 +45,7 @@ function buildQueue(items, size) {
   const cand = shuffle(items.filter((it) => isDue(it.id) || status(it.id) === 'new'));
   cand.sort((a, b) => {
     const da = isDue(a.id), db = isDue(b.id);
-    return priRank(a.id) - priRank(b.id) || (db - da) || (da && db ? S.p[a.id].due - S.p[b.id].due : 0);
+    return priRank(a.id) - priRank(b.id) || (db - da) || (da && db ? S.p[a.id].due - S.p[b.id].due : (a.order || 0) - (b.order || 0));
   });
   let q = cand.slice(0, size);
   if (q.length < size) {
@@ -62,7 +62,7 @@ function buildQueue(items, size) {
 function distractors(it, n, key) {
   const near = it.kind === 'link'
     ? DB.links.filter((o) => o.g !== it.g)
-    : DB.vocab.filter((o) => o.id !== it.id && o.lessons.some((l) => it.lessons.includes(l)));
+    : DB.vocab.filter((o) => o.id !== it.id && o.chapter === it.chapter);
   const far = it.kind === 'link' ? [] : DB.vocab.filter((o) => o.id !== it.id);
   const seen = new Set([canon(it[key])]);
   const out = [];
@@ -105,9 +105,9 @@ let X = null;
 
 export function startExercise(type, opts = {}) {
   if (opts.src) saveSettings({ exSrc: opts.src });
-  if (opts.lesson != null) saveSettings({ exLesson: opts.lesson });
+  if (opts.chapter != null) saveSettings({ exChapter: opts.chapter });
   const c = cfg();
-  const ids = opts.ids || buildQueue(pool(c.src, c.lesson), c.size);
+  const ids = opts.ids || buildQueue(pool(c.src, c.chapter), c.size);
   X = { type, ids, i: 0, first: {}, retries: {}, done: false, answered: false, picked: -1, typed: null, pending: null, shown: false };
   if (type === 'relier') {
     X.rounds = rounds(ids);
@@ -151,17 +151,17 @@ function renderHub(view, rerender) {
   setup.append(srcHost);
   const grid = el('div', 'setup-grid');
   if (c.src !== 'link') {
-    const lessonSel = selectField('ex-lesson', 'Cours',
-      [[0, 'Tous les cours']].concat(DB.lessons.map((l) => [l.num, lessonName(l.num)])), c.lesson,
-      (v) => { saveSettings({ exLesson: Number(v) }); rerender(); });
-    grid.append(lessonSel.field);
+    const chapterSel = selectField('ex-chapter', 'Chapitre',
+      [[0, 'Tous les chapitres']].concat(DB.chapters.map((ch) => [ch.num, chapterName(ch.num)])), c.chapter,
+      (v) => { saveSettings({ exChapter: Number(v) }); rerender(); });
+    grid.append(chapterSel.field);
   }
   const sizeSel = selectField('ex-size', 'Nombre d’expressions', [[5, '5'], [10, '10'], [20, '20']], c.size,
     (v) => { saveSettings({ size: Number(v) }); rerender(); });
   grid.append(sizeSel.field);
   setup.append(grid);
 
-  const items = pool(c.src, c.lesson);
+  const items = pool(c.src, c.chapter);
   const n = counts(items);
   const avail = el('p', 'avail');
   avail.append(el('b', null, String(n.due)), ' à revoir aujourd’hui · ', el('b', null, String(n.new)), ' nouvelles · ',

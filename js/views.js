@@ -1,6 +1,6 @@
 // Pages « Aujourd'hui », « Vocabulaire » et « Réglages ».
 
-import { DB, lessonName } from './data.js';
+import { DB, chapterName } from './data.js';
 import { S, counts, status, priOf, priRank, streak, merge, payload, saveSettings, STATUS_LABEL, STATUS_ORDER, PRI, PRI_ORDER } from './store.js';
 import { el, button, link, clear, cap1, exNode, chipGroup, selectField, toast, dailyPick, plural, icon } from './util.js';
 import { tts, speak, speakBtn } from './speech.js';
@@ -43,7 +43,7 @@ export function renderHome(view) {
   if (st) line.append(' · série de ', el('b', null, plural(st, 'jour')));
   top.append(line, statusBar(all));
   const acts = el('div', 'actions start');
-  acts.append(button('Réviser le vocabulaire', 'btn primary', () => { startExercise('relier', { src: 'vocab', lesson: 0 }); location.hash = '#/exercices/relier'; }));
+  acts.append(button('Réviser le vocabulaire', 'btn primary', () => { startExercise('relier', { src: 'vocab', chapter: 0 }); location.hash = '#/exercices/relier'; }));
   acts.append(button('Réviser les mots de liaison', 'btn', () => { startExercise('relier', { src: 'link' }); location.hash = '#/exercices/relier'; }));
   top.append(acts);
   top.append(el('p', 'hint', 'Vocabulaire des cours : ' + cv.due + ' à revoir, ' + cv.new + ' nouvelles. Mots de liaison : ' + cl.due + ' à revoir, ' + cl.new + ' nouveaux.'));
@@ -90,11 +90,11 @@ export function renderHome(view) {
 }
 
 // ---------- Vocabulaire ----------
-const G = { q: '', lesson: 0, status: 'all', pri: 'all', sort: 'course' };
+const G = { q: '', chapter: 0, status: 'all', pri: 'all', sort: 'chapter' };
 
 export function renderVocab(view) {
   view.append(el('h1', 'page-title', 'Vocabulaire'));
-  view.append(el('p', 'lead', DB.vocab.length + ' expressions venues de ' + plural(DB.lessons.length, 'cours') + '. Touchez une expression pour l’écouter, voir l’exemple et noter son utilité : vos incontournables passent en premier dans les exercices.'));
+  view.append(el('p', 'lead', DB.vocab.length + ' expressions rangées en ' + plural(DB.chapters.length, 'chapitre') + ', des plus courantes et faciles aux plus rares. Dans chaque chapitre, elles vont du plus simple au plus difficile. Touchez une expression pour l’écouter, voir l’exemple et noter son utilité : vos incontournables passent en premier dans les exercices.'));
   const search = el('input');
   search.type = 'search';
   search.id = 'voc-q';
@@ -103,7 +103,9 @@ export function renderVocab(view) {
   search.value = G.q;
   search.autocomplete = 'off';
   view.append(search);
-  const lessons = el('div', 'chips');
+  const chapters = el('select');
+  chapters.id = 'voc-chapter';
+  chapters.setAttribute('aria-label', 'Chapitre');
   const statuses = el('div', 'chips');
   const pris = el('div', 'chips');
   const sortRow = el('div', 'row');
@@ -111,16 +113,24 @@ export function renderVocab(view) {
   const count = el('span', 'avail push');
   sortRow.append(el('span', 'label', 'Tri'), sorts, count);
   const list = el('div', 'vocab-list');
-  view.append(lessons, statuses, pris, sortRow, list);
+  view.append(chapters, statuses, pris, sortRow, list);
 
   const draw = () => {
-    chipGroup(lessons, [{ value: 0, label: 'Tous les cours' }].concat(DB.lessons.map((l) => ({ value: l.num, label: lessonName(l.num) }))), G.lesson, (v) => { G.lesson = v; draw(); }, 'Cours');
+    if (!chapters.options.length) {
+      [[0, 'Tous les chapitres']].concat(DB.chapters.map((ch) => [ch.num, chapterName(ch.num) + ' (' + ch.count + ')'])).forEach(([v, t]) => {
+        const o = el('option', null, t);
+        o.value = String(v);
+        chapters.append(o);
+      });
+      chapters.addEventListener('change', () => { G.chapter = Number(chapters.value); draw(); });
+    }
+    chapters.value = String(G.chapter);
     chipGroup(statuses, [{ value: 'all', label: 'Tous statuts' }].concat(STATUS_ORDER.map((k) => ({ value: k, label: STATUS_LABEL[k] }))), G.status, (v) => { G.status = v; draw(); }, 'Statut');
     chipGroup(pris, [{ value: 'all', label: 'Toute utilité' }].concat(PRI_ORDER.map((k) => ({ value: k, label: PRI[k] }))).concat([{ value: 'none', label: 'Non noté' }]), G.pri, (v) => { G.pri = v; draw(); }, 'Utilité');
-    chipGroup(sorts, [{ value: 'course', label: 'Par cours' }, { value: 'priority', label: 'Par priorité' }], G.sort, (v) => { G.sort = v; draw(); }, 'Tri');
+    chipGroup(sorts, [{ value: 'chapter', label: 'Par chapitre' }, { value: 'priority', label: 'Par priorité' }], G.sort, (v) => { G.sort = v; draw(); }, 'Tri');
     const q = G.q.trim().toLowerCase();
     let items = DB.vocab.filter((it) => {
-      if (G.lesson && !it.lessons.includes(G.lesson)) return false;
+      if (G.chapter && it.chapter !== G.chapter) return false;
       if (G.status !== 'all' && status(it.id) !== G.status) return false;
       if (G.pri !== 'all' && (priOf(it.id) || 'none') !== G.pri) return false;
       if (q && (it.t + ' ' + it.d + ' ' + it.x.join(' ')).toLowerCase().replace(/\[\[|\]\]/g, '').indexOf(q) === -1) return false;
@@ -137,11 +147,11 @@ export function renderVocab(view) {
       list.append(box);
       return;
     }
-    DB.lessons.forEach((L) => {
-      const mine = items.filter((it) => it.lessons[0] === L.num).sort((a, b) => priRank(a.id) - priRank(b.id));
+    DB.chapters.forEach((ch) => {
+      const mine = items.filter((it) => it.chapter === ch.num);
       if (!mine.length) return;
-      const h = el('h2', 'group-title', lessonName(L.num));
-      h.append(el('small', null, (L.subtitle ? L.subtitle + ' · ' : '') + plural(mine.length, 'expression')));
+      const h = el('h2', 'group-title', chapterName(ch.num));
+      h.append(el('small', null, (ch.subtitle ? ch.subtitle + ' · ' : '') + plural(mine.length, 'expression')));
       const box = el('div', 'list');
       mine.forEach((it) => box.append(entryNode(it, onChanged)));
       list.append(h, box);
@@ -264,7 +274,7 @@ export function renderSettings(view, rerender) {
   // Ajouter un cours
   const s4 = el('section', 'card');
   s4.append(el('h2', 'card-title', 'Ajouter un cours'));
-  s4.append(el('p', null, 'Envoyez la fiche du cours à Claude, dans le projet « Cours anglais » ou dans une session Claude Code sur le dépôt « anglais », en lui demandant de l’ajouter à l’app. Il crée le fichier de la séance, vérifie les données et publie : la nouvelle séance apparaît ici quelques minutes plus tard, sans perdre votre progression.'));
+  s4.append(el('p', null, 'Envoyez la fiche du cours à Claude, dans le projet « Cours anglais » ou dans une session Claude Code sur le dépôt « anglais », en lui demandant de l’ajouter à l’app. Il crée le fichier de la séance, range les nouvelles expressions dans les chapitres, vérifie les données et publie : elles apparaissent ici quelques minutes plus tard, sans perdre votre progression.'));
   s4.append(el('p', 'note', DB.vocab.length + ' expressions de cours · ' + DB.links.length + ' mots de liaison · ' + DB.tips.length + ' astuces · ' + DB.pitfalls.length + ' pièges · ' + (DB.prompts.length + DB.lessons.reduce((n, l) => n + l.speaking.length, 0)) + ' sujets d’oral'));
   view.append(s4);
 }

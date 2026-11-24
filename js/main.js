@@ -1,7 +1,7 @@
 // Démarrage, navigation et rafraîchissement des pages.
 
-import { loadData } from './data.js';
-import { load, onChange } from './store.js';
+import { DB, loadData } from './data.js';
+import { load, onChange, applyReset } from './store.js';
 import { initSync, onSync, sync } from './sync.js';
 import { initVoices } from './speech.js';
 import { $, el, clear } from './util.js';
@@ -70,6 +70,7 @@ async function boot() {
       el('p', 'lead', 'Le contenu de l’app n’a pas pu être chargé. Vérifiez la connexion puis rechargez la page.'));
     return;
   }
+  applyReset(DB.reset);
   initVoices(() => { if (parts()[0] === 'reglages') refreshIfIdle(); });
   onChange((origin) => { if (origin === 'remote') refreshIfIdle(); });
   onSync(syncDot);

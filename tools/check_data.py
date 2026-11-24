@@ -4,6 +4,7 @@
 - chaque séance listée dans data/lessons/index.json existe et a les bons champs ;
 - chaque expression a un identifiant lisible, une définition et des exemples avec
   exactement un [[…]] autour de la forme employée ;
+- data/chapters.json range chaque expression dans un seul chapitre (aucune oubliée, aucune inconnue) ;
 - les questions d'oral ne citent que des expressions existantes ;
 - aucun identifiant de l'ancien carnet n'a disparu (sinon la progression importée se perd) ;
 - les détecteurs d'erreurs de data/fluency.json repèrent la phrase fautive et pas la bonne.
@@ -59,6 +60,24 @@ for fname in index["lessons"]:
             if u not in ids:
                 err(f"{fname} : la question « {s['q'][:40]}… » cite « {u} », qui n'existe pas")
 
+chap = load("data/chapters.json")
+placed = {}
+if not isinstance(chap.get("reset"), int):
+    err("chapters.json : « reset » (date en millisecondes) manquant")
+for ch in chap["chapters"]:
+    for k in ("num", "title", "ids"):
+        if k not in ch:
+            err(f"chapters.json : champ « {k} » manquant dans un chapitre")
+    for i in ch.get("ids", []):
+        if i not in ids:
+            err(f"chapters.json : « {i} » (chapitre {ch.get('num')}) n'existe dans aucune séance")
+        if i in placed:
+            err(f"chapters.json : « {i} » est dans les chapitres {placed[i]} et {ch.get('num')}")
+        placed[i] = ch.get("num")
+for i in ids:
+    if i not in placed:
+        err(f"chapters.json : « {i} » n'est dans aucun chapitre : ajoutez-le au chapitre qui lui convient")
+
 legacy = load("data/legacy-ids.json")
 for old, new in legacy.items():
     if new not in ids:
@@ -94,4 +113,4 @@ total = len(ids)
 if errors:
     print("\n".join("✗ " + e for e in errors))
     sys.exit(1)
-print(f"✓ {len(index['lessons'])} séances, {total} expressions, {len(lk)} mots de liaison, {len(F['pitfalls'])} pièges : tout est cohérent.")
+print(f"✓ {len(index['lessons'])} séances, {len(chap['chapters'])} chapitres, {total} expressions, {len(lk)} mots de liaison, {len(F['pitfalls'])} pièges : tout est cohérent.")

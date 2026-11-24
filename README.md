@@ -8,7 +8,7 @@ et gagner en aisance à l'oral.
 ## Ce qu'on y trouve
 
 - **Aujourd'hui** : ce qu'il y a à revoir, le mot de liaison, le sujet d'oral et l'astuce du jour.
-- **Vocabulaire** : toutes les expressions des cours, à écouter, à noter (incontournable, si possible, peu probable) et à marquer comme retenues.
+- **Vocabulaire** : toutes les expressions des cours, rangées en chapitres (du plus courant et facile au plus rare), à écouter, à noter (incontournable, si possible, peu probable) et à marquer comme retenues.
 - **Exercices**, du plus facile au plus exigeant : relier, écouter, deviner le sens, quelle expression ?,
   deviner l'expression, phrases à trous, écrire, test mixte. Révision espacée : une expression revient
   après 1 jour, 3 jours, 1 semaine puis 3 semaines.
@@ -18,7 +18,7 @@ et gagner en aisance à l'oral.
 ## Fonctionnement
 
 - Aucune compilation : `index.html`, `css/`, `js/` et `data/` sont publiés tels quels par GitHub Pages (branche `main`).
-- Le contenu est dans `data/` : un fichier par séance de cours dans `data/lessons/`, et `data/fluency.json` pour l'oral.
+- Le contenu est dans `data/` : un fichier par séance de cours dans `data/lessons/` (d'où viennent les expressions), `data/chapters.json` (l'ordre d'apprentissage : chaque expression est dans un chapitre), et `data/fluency.json` pour l'oral.
 - La progression est gardée sur chaque appareil et, si on le souhaite, synchronisée dans un **Gist privé**
   du compte GitHub (Réglages → Synchroniser avec GitHub). Le jeton n'est jamais écrit dans ce dépôt public.
 - La correction des réponses orales ouvre une conversation Claude pré-remplie : elle passe par l'abonnement,

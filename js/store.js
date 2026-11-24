@@ -12,6 +12,7 @@ export const S = {
   p: {},   // id -> {b: palier (-1 nouveau … 4 retenu), due, n, ok, t}
   pr: {},  // id -> {v: 'must'|'nice'|'low'|null, t}
   act: {}, // 'AAAA-MM-JJ' -> nombre de réponses ce jour-là
+  reset: 0, // date (ms) de la dernière remise à zéro des statuts : tout statut plus ancien est ignoré
   settings: { voice: '', rate: 0.95, size: 10 }, // propre à l'appareil, non synchronisé
 };
 
@@ -32,6 +33,7 @@ export function load() {
       S.p = o.p || {};
       S.pr = o.pr || {};
       S.act = o.act || {};
+      S.reset = Number(o.reset) || 0;
       Object.assign(S.settings, o.settings || {});
     }
   } catch (e) { /* stockage indisponible : on travaille en mémoire */ }
@@ -46,6 +48,19 @@ function changed() { save(); emit('local'); }
 export function saveSettings(patch) {
   Object.assign(S.settings, patch);
   save();
+}
+
+// ---------- remise à zéro ----------
+// Quand le contenu est réorganisé, data/chapters.json porte une nouvelle date « reset » :
+// les statuts plus anciens sont effacés (ici, et dans le Gist à la prochaine synchro).
+// Les notes d'utilité (S.pr) et la série de jours sont conservées.
+export function applyReset(epoch) {
+  epoch = Number(epoch) || 0;
+  if (epoch <= S.reset) return false;
+  S.reset = epoch;
+  for (const id in S.p) if ((S.p[id].t || 0) < epoch) delete S.p[id];
+  changed();
+  return true;
 }
 
 // ---------- statut et révision espacée ----------
@@ -113,7 +128,7 @@ export function streak() {
 
 // ---------- sauvegarde et fusion ----------
 export function payload() {
-  return { app: 'anglais', v: 1, p: S.p, pr: S.pr, act: S.act, at: Date.now() };
+  return { app: 'anglais', v: 1, p: S.p, pr: S.pr, act: S.act, reset: S.reset, at: Date.now() };
 }
 
 function mergeInto(local, remote) {
@@ -132,7 +147,12 @@ function mergeInto(local, remote) {
 export function merge(remote, origin = 'remote') {
   if (!remote || typeof remote !== 'object') return false;
   const fixed = fromLegacy(remote);
-  let localNewer = mergeInto(S.p, fixed.p || {});
+  const remoteReset = Number(fixed.reset) || 0;
+  if (remoteReset > S.reset) applyReset(remoteReset);
+  // Les statuts d'avant la dernière remise à zéro ne reviennent pas.
+  const rp = {};
+  for (const id in (fixed.p || {})) if ((fixed.p[id].t || 0) >= S.reset) rp[id] = fixed.p[id];
+  let localNewer = mergeInto(S.p, rp) || remoteReset < S.reset;
   localNewer = mergeInto(S.pr, fixed.pr || {}) || localNewer;
   const act = fixed.act || {};
   for (const k in act) S.act[k] = Math.max(S.act[k] || 0, act[k] || 0);

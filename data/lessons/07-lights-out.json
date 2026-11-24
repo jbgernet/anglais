@@ -1,0 +1,943 @@
+{
+ "num": 7,
+ "label": "5",
+ "title": "Lights Out",
+ "subtitle": "Film Lights Out (2016) : hot takes, advice clinics, psychological timeline",
+ "entries": [
+  {
+   "id": "repress-a-memory",
+   "t": "repress a memory",
+   "d": "to push a painful memory out of your conscious mind so you do not think about it",
+   "x": [
+    "For years she tried to [[repress the memory]] of the accident."
+   ],
+   "s": "Hot take : phrases pour nuancer"
+  },
+  {
+   "id": "bottle-something-up",
+   "t": "bottle something up",
+   "d": "to keep your feelings inside instead of talking about them",
+   "x": [
+    "He tends to [[bottle things up]] until he suddenly explodes."
+   ],
+   "s": "Hot take : phrases pour nuancer"
+  },
+  {
+   "id": "resurface",
+   "t": "resurface",
+   "d": "to appear again after seeming to have disappeared",
+   "x": [
+    "The anxiety [[resurfaced]] years later, when he had a child of his own."
+   ],
+   "s": "Hot take : phrases pour nuancer"
+  },
+  {
+   "id": "work-through-something",
+   "t": "work through something",
+   "d": "to deal with a problem or painful emotion until you have understood or overcome it",
+   "x": [
+    "Therapy helped her [[work through]] the grief of losing her father."
+   ],
+   "s": "Hot take : phrases pour nuancer"
+  },
+  {
+   "id": "emotional-crutch",
+   "t": "emotional crutch",
+   "d": "a person or thing you depend on to help you cope emotionally",
+   "x": [
+    "For a long time, alcohol was his [[emotional crutch]]."
+   ],
+   "s": "Hot take : phrases pour nuancer"
+  },
+  {
+   "id": "codependent",
+   "t": "codependent",
+   "d": "relying too much on another person, and having a relationship in which each one depends on the other in an unhealthy way",
+   "x": [
+    "They are completely [[codependent]]: neither of them can make a decision alone."
+   ],
+   "s": "Hot take : phrases pour nuancer"
+  },
+  {
+   "id": "take-a-toll-on",
+   "t": "take a toll on",
+   "d": "to have a bad effect on someone's health or well-being over time",
+   "x": [
+    "Months of stress had started to [[take a toll on]] her health."
+   ],
+   "s": "Hot take : phrases pour nuancer"
+  },
+  {
+   "id": "step-in",
+   "t": "step in",
+   "d": "to get involved in a situation in order to help or stop a problem",
+   "x": [
+    "When the argument got ugly, his sister had to [[step in]]."
+   ],
+   "s": "Hot take : phrases pour nuancer"
+  },
+  {
+   "id": "be-at-breaking-point",
+   "t": "be at breaking point",
+   "d": "to be so stressed or tired that you can no longer cope",
+   "x": [
+    "After a year of caring for her mother, she was [[at breaking point]]."
+   ],
+   "s": "Hot take : phrases pour nuancer"
+  },
+  {
+   "id": "have-someones-best-interests-at-heart",
+   "t": "have someone's best interests at heart",
+   "d": "to really want what is best for someone",
+   "x": [
+    "I know you [[have my best interests at heart]], but this is my decision."
+   ],
+   "s": "Hot take : phrases pour nuancer"
+  },
+  {
+   "id": "override-someones-wishes",
+   "t": "override someone's wishes",
+   "d": "to ignore what someone wants and do something different instead",
+   "x": [
+    "The family decided to [[override his wishes]] and call a doctor."
+   ],
+   "s": "Hot take : phrases pour nuancer"
+  },
+  {
+   "id": "im-not-entirely-convinced-that",
+   "t": "I'm not entirely convinced that…",
+   "d": "a polite way of saying that you doubt something",
+   "x": [
+    "I'm [[not entirely convinced that]] avoiding the subject is always a bad idea."
+   ],
+   "s": "Hot take : phrases pour nuancer"
+  },
+  {
+   "id": "theres-some-merit-in-that-argument",
+   "t": "There's some merit in that argument, but…",
+   "d": "a way of admitting that an idea has some value before disagreeing",
+   "x": [
+    "[[There's some merit in that argument]], but it ignores how different people are."
+   ],
+   "s": "Hot take : phrases pour nuancer"
+  },
+  {
+   "id": "id-make-a-distinction-between",
+   "t": "I'd make a distinction between…",
+   "d": "I would separate two things that are often treated as the same",
+   "x": [
+    "[[I'd make a distinction between]] talking about a problem and dwelling on it."
+   ],
+   "s": "Hot take : phrases pour nuancer"
+  },
+  {
+   "id": "that-depends-largely-on",
+   "t": "That depends largely on…",
+   "d": "the answer is mostly decided by one main factor",
+   "x": [
+    "[[That depends largely on]] how well the person knows you."
+   ],
+   "s": "Hot take : phrases pour nuancer"
+  },
+  {
+   "id": "i-wouldnt-go-so-far-as-to-say",
+   "t": "I wouldn't go so far as to say…",
+   "d": "a way of disagreeing with a statement that is too extreme",
+   "x": [
+    "I [[wouldn't go so far as to say]] that therapy is useless, but it's not magic."
+   ],
+   "s": "Hot take : phrases pour nuancer"
+  },
+  {
+   "id": "the-problem-with-that-argument-is",
+   "t": "The problem with that argument is…",
+   "d": "used to introduce the main weakness of an idea",
+   "x": [
+    "[[The problem with that argument is]] that it assumes everyone has access to therapy."
+   ],
+   "s": "Hot take : phrases pour nuancer"
+  },
+  {
+   "id": "theres-a-case-to-be-made-for",
+   "t": "There's a case to be made for…",
+   "d": "there are good reasons to support something",
+   "x": [
+    "[[There's a case to be made for]] letting people deal with grief in their own way."
+   ],
+   "s": "Hot take : phrases pour nuancer"
+  },
+  {
+   "id": "what-complicates-matters-is",
+   "t": "What complicates matters is…",
+   "d": "used to introduce a factor that makes a situation harder to judge",
+   "x": [
+    "[[What complicates matters is]] that he refuses to admit there is a problem."
+   ],
+   "s": "Hot take : phrases pour nuancer"
+  },
+  {
+   "id": "set-a-boundary",
+   "t": "set a boundary",
+   "d": "to decide clearly what you will and will not accept from other people",
+   "x": [
+    "It's healthy to [[set a boundary]] with friends who call you late at night."
+   ],
+   "s": "Advice clinic : conseiller"
+  },
+  {
+   "id": "emotional-bandwidth",
+   "t": "emotional bandwidth",
+   "d": "the amount of emotional energy you have to deal with other people's problems",
+   "x": [
+    "I'd love to help, but I just don't have the [[emotional bandwidth]] right now."
+   ],
+   "s": "Advice clinic : conseiller"
+  },
+  {
+   "id": "ease-someone-into-something",
+   "t": "ease someone into something",
+   "d": "to help someone start something difficult gradually and gently",
+   "x": [
+    "You could [[ease her into]] the idea of seeing a counsellor."
+   ],
+   "s": "Advice clinic : conseiller"
+  },
+  {
+   "id": "be-mindful-of",
+   "t": "be mindful of",
+   "d": "to be aware of something and take it into account",
+   "x": [
+    "You should [[be mindful of]] how much of your own energy you are giving away."
+   ],
+   "s": "Advice clinic : conseiller"
+  },
+  {
+   "id": "id-be-inclined-to",
+   "t": "I'd be inclined to…",
+   "d": "I would probably choose to… (a soft way of giving advice)",
+   "x": [
+    "[[I'd be inclined to]] talk to her face to face rather than by text."
+   ],
+   "s": "Advice clinic : conseiller"
+  },
+  {
+   "id": "what-concerns-me-is",
+   "t": "What concerns me is…",
+   "d": "used to say what worries you most",
+   "x": [
+    "[[What concerns me is]] that he is shutting everyone out."
+   ],
+   "s": "Advice clinic : conseiller"
+  },
+  {
+   "id": "theres-a-point-at-which",
+   "t": "There's a point at which…",
+   "d": "a moment comes when a situation changes and you must act differently",
+   "x": [
+    "[[There's a point at which]] listening stops helping and starts hurting you."
+   ],
+   "s": "Advice clinic : conseiller"
+  },
+  {
+   "id": "shut-down",
+   "t": "shut down",
+   "d": "to stop reacting, talking or showing emotions, especially when you feel under pressure",
+   "x": [
+    "Whenever we mention therapy, he just [[shuts down]]."
+   ],
+   "s": "Advice clinic : conseiller"
+  },
+  {
+   "id": "withdraw-from-people",
+   "t": "withdraw from people",
+   "d": "to spend less time with others and become more isolated",
+   "x": [
+    "After the divorce he began to [[withdraw from people]]."
+   ],
+   "s": "Advice clinic : conseiller"
+  },
+  {
+   "id": "broach-the-subject",
+   "t": "broach the subject",
+   "d": "to start talking about a topic that may be difficult or sensitive",
+   "x": [
+    "I didn't know how to [[broach the subject]] without upsetting her."
+   ],
+   "s": "Advice clinic : conseiller"
+  },
+  {
+   "id": "be-receptive-to",
+   "t": "be receptive to",
+   "d": "to be willing to listen to and consider new ideas or suggestions",
+   "x": [
+    "He might be more [[receptive to]] advice from a friend than from his family."
+   ],
+   "s": "Advice clinic : conseiller"
+  },
+  {
+   "id": "tread-carefully",
+   "t": "tread carefully",
+   "d": "to be very careful when dealing with a sensitive situation",
+   "x": [
+    "With a topic like this, you have to [[tread carefully]]."
+   ],
+   "s": "Advice clinic : conseiller"
+  },
+  {
+   "id": "meet-resistance",
+   "t": "meet resistance",
+   "d": "to be opposed or refused when you try to do something",
+   "x": [
+    "They suggested a doctor but [[met resistance]] straight away."
+   ],
+   "s": "Advice clinic : conseiller"
+  },
+  {
+   "id": "the-difficulty-is-that",
+   "t": "The difficulty is that…",
+   "d": "used to introduce the main problem in a situation",
+   "x": [
+    "[[The difficulty is that]] he doesn't think anything is wrong."
+   ],
+   "s": "Advice clinic : conseiller"
+  },
+  {
+   "id": "i-wouldnt-rule-out",
+   "t": "I wouldn't rule out…",
+   "d": "I think something is still possible",
+   "x": [
+    "[[I wouldn't rule out]] getting a professional involved if things get worse."
+   ],
+   "s": "Advice clinic : conseiller"
+  },
+  {
+   "id": "pick-up-on-something",
+   "t": "pick up on something",
+   "d": "to notice something that is not obvious",
+   "x": [
+    "I [[picked up on]] her mood as soon as she walked in."
+   ],
+   "s": "Advice clinic : conseiller"
+  },
+  {
+   "id": "be-visibly-overwhelmed",
+   "t": "be visibly overwhelmed",
+   "d": "to look as though you cannot cope, so that other people can see it",
+   "x": [
+    "He was [[visibly overwhelmed]] by the amount of work."
+   ],
+   "s": "Advice clinic : conseiller"
+  },
+  {
+   "id": "reach-out-to-someone",
+   "t": "reach out to someone",
+   "d": "to contact someone to offer help or ask for help",
+   "x": [
+    "If you're worried about her, just [[reach out to her]] with a short message."
+   ],
+   "s": "Advice clinic : conseiller"
+  },
+  {
+   "id": "respect-someones-privacy",
+   "t": "respect someone's privacy",
+   "d": "to not ask about or interfere in someone's private life",
+   "x": [
+    "I want to help, but I also want to [[respect her privacy]]."
+   ],
+   "s": "Advice clinic : conseiller"
+  },
+  {
+   "id": "read-the-situation",
+   "t": "read the situation",
+   "d": "to understand what is happening around you and judge how to react",
+   "x": [
+    "A good manager knows how to [[read the situation]] before speaking."
+   ],
+   "s": "Advice clinic : conseiller"
+  },
+  {
+   "id": "overstep",
+   "t": "overstep",
+   "d": "to go beyond what is acceptable or polite",
+   "x": [
+    "I didn't want to [[overstep]] by asking about his family."
+   ],
+   "s": "Advice clinic : conseiller"
+  },
+  {
+   "id": "id-probably-approach-it-by",
+   "t": "I'd probably approach it by…",
+   "d": "a way of describing how you would deal with something",
+   "x": [
+    "[[I'd probably approach it by]] asking a simple, open question."
+   ],
+   "s": "Advice clinic : conseiller"
+  },
+  {
+   "id": "fear-of-the-unknown",
+   "t": "fear of the unknown",
+   "d": "the worry people feel about what they do not know or cannot predict",
+   "x": [
+    "Often it is [[fear of the unknown]] that keeps people in a job they hate."
+   ],
+   "s": "Finish the thought"
+  },
+  {
+   "id": "become-accustomed-to",
+   "t": "become accustomed to",
+   "d": "to get used to something so that it feels normal",
+   "x": [
+    "You can [[become accustomed to]] almost anything, even a bad situation."
+   ],
+   "s": "Finish the thought"
+  },
+  {
+   "id": "rationalize-something",
+   "t": "rationalize something",
+   "d": "to find reasons that make bad behaviour or a bad choice seem acceptable",
+   "x": [
+    "He tried to [[rationalize]] his decision, but deep down he knew it was wrong."
+   ],
+   "s": "Finish the thought"
+  },
+  {
+   "id": "cling-to",
+   "t": "cling to",
+   "d": "to hold on tightly to something, such as an idea, habit or person, because you are afraid to lose it",
+   "x": [
+    "Some people [[cling to]] the past because the future scares them."
+   ],
+   "s": "Finish the thought"
+  },
+  {
+   "id": "convince-yourself-that",
+   "t": "convince yourself that…",
+   "d": "to make yourself believe something, often something that is not true",
+   "x": [
+    "She [[convinced herself that]] everything was fine."
+   ],
+   "s": "Finish the thought"
+  },
+  {
+   "id": "spiral-out-of-control",
+   "t": "spiral out of control",
+   "d": "to become worse and worse until nobody can stop it",
+   "x": [
+    "His anxiety [[spiralled out of control]] after he lost his job."
+   ],
+   "s": "Finish the thought"
+  },
+  {
+   "id": "distort-your-judgement",
+   "t": "distort your judgement",
+   "d": "to make you see things in a way that is not accurate",
+   "x": [
+    "Fear can [[distort your judgement]] and make small risks look huge."
+   ],
+   "s": "Finish the thought"
+  },
+  {
+   "id": "be-on-edge",
+   "t": "be on edge",
+   "d": "to feel nervous and unable to relax",
+   "x": [
+    "Everyone in the office was [[on edge]] before the results."
+   ],
+   "s": "Finish the thought"
+  },
+  {
+   "id": "feed-into",
+   "t": "feed into",
+   "d": "to make something stronger or worse",
+   "x": [
+    "Reading bad news all day can [[feed into]] your anxiety."
+   ],
+   "s": "Finish the thought"
+  },
+  {
+   "id": "cloud-your-thinking",
+   "t": "cloud your thinking",
+   "d": "to make it difficult to think clearly",
+   "x": [
+    "Anger can [[cloud your thinking]] when you need to make a decision."
+   ],
+   "s": "Finish the thought"
+  },
+  {
+   "id": "build-up-over-time",
+   "t": "build up over time",
+   "d": "to increase slowly and become bigger or stronger",
+   "x": [
+    "Stress can [[build up over time]] without you noticing."
+   ],
+   "s": "Finish the thought"
+  },
+  {
+   "id": "manifest-itself-in",
+   "t": "manifest itself in",
+   "d": "to appear or become visible in a particular way",
+   "x": [
+    "Stress can [[manifest itself in]] headaches and sleepless nights."
+   ],
+   "s": "Finish the thought"
+  },
+  {
+   "id": "sooner-or-later",
+   "t": "sooner or later",
+   "d": "at some point in the future, even if not soon",
+   "x": [
+    "[[Sooner or later]], you have to deal with the problem."
+   ],
+   "s": "Finish the thought"
+  },
+  {
+   "id": "noticeably",
+   "t": "noticeably",
+   "d": "in a way that is easy to notice",
+   "x": [
+    "After the accident he became [[noticeably]] quieter."
+   ],
+   "s": "Psychological timeline"
+  },
+  {
+   "id": "abruptly",
+   "t": "abruptly",
+   "d": "suddenly and unexpectedly",
+   "x": [
+    "She [[abruptly]] stood up and left the room."
+   ],
+   "s": "Psychological timeline"
+  },
+  {
+   "id": "reluctantly",
+   "t": "reluctantly",
+   "d": "unwillingly; without really wanting to",
+   "x": [
+    "He [[reluctantly]] agreed to see a doctor."
+   ],
+   "s": "Psychological timeline"
+  },
+  {
+   "id": "incrementally",
+   "t": "incrementally",
+   "d": "little by little, in small stages",
+   "x": [
+    "The situation worsened [[incrementally]], so nobody reacted at first."
+   ],
+   "s": "Psychological timeline"
+  },
+  {
+   "id": "sporadically",
+   "t": "sporadically",
+   "d": "occasionally and not regularly",
+   "x": [
+    "He only came to family dinners [[sporadically]]."
+   ],
+   "s": "Psychological timeline"
+  },
+  {
+   "id": "subtly",
+   "t": "subtly",
+   "d": "in a way that is not immediately obvious",
+   "x": [
+    "His behaviour changed [[subtly]] over the following months."
+   ],
+   "s": "Psychological timeline"
+  },
+  {
+   "id": "erratically",
+   "t": "erratically",
+   "d": "in an unpredictable or inconsistent way",
+   "x": [
+    "His mood swung [[erratically]] from one day to the next."
+   ],
+   "s": "Psychological timeline"
+  },
+  {
+   "id": "withdrawn",
+   "t": "withdrawn",
+   "d": "unusually quiet and unwilling to interact with people",
+   "x": [
+    "After his father died, he became very [[withdrawn]]."
+   ],
+   "s": "Vocabulaire psychologique"
+  },
+  {
+   "id": "irritable",
+   "t": "irritable",
+   "d": "becoming annoyed very easily",
+   "x": [
+    "I'm always [[irritable]] when I haven't slept well."
+   ],
+   "s": "Vocabulaire psychologique"
+  },
+  {
+   "id": "apprehensive",
+   "t": "apprehensive",
+   "d": "worried about something that might happen",
+   "x": [
+    "She felt [[apprehensive]] about the meeting."
+   ],
+   "s": "Vocabulaire psychologique"
+  },
+  {
+   "id": "unsettled",
+   "t": "unsettled",
+   "d": "worried or uncomfortable because something does not feel right",
+   "x": [
+    "The news left everyone feeling [[unsettled]]."
+   ],
+   "s": "Vocabulaire psychologique"
+  },
+  {
+   "id": "overwhelmed",
+   "t": "overwhelmed",
+   "d": "unable to cope because something feels like too much",
+   "x": [
+    "I'm completely [[overwhelmed]] by everything I have to do this week."
+   ],
+   "s": "Vocabulaire psychologique"
+  },
+  {
+   "id": "defensive",
+   "t": "defensive",
+   "d": "reacting as though you are being criticised",
+   "x": [
+    "He gets very [[defensive]] whenever I ask how he is."
+   ],
+   "s": "Vocabulaire psychologique"
+  },
+  {
+   "id": "reluctant",
+   "t": "reluctant",
+   "d": "not willing or enthusiastic about doing something",
+   "x": [
+    "She was [[reluctant]] to ask for help."
+   ],
+   "s": "Vocabulaire psychologique"
+  },
+  {
+   "id": "distressed",
+   "t": "distressed",
+   "d": "very worried, upset or emotionally affected",
+   "x": [
+    "The child was [[distressed]] and could not stop crying."
+   ],
+   "s": "Vocabulaire psychologique"
+  },
+  {
+   "id": "erratic",
+   "t": "erratic",
+   "d": "unpredictable or inconsistent",
+   "x": [
+    "His sleep has become really [[erratic]] lately."
+   ],
+   "s": "Vocabulaire psychologique"
+  },
+  {
+   "id": "deteriorate",
+   "t": "deteriorate",
+   "d": "to become worse",
+   "x": [
+    "His health began to [[deteriorate]] rapidly last winter."
+   ],
+   "s": "Vocabulaire psychologique"
+  },
+  {
+   "id": "escalate",
+   "t": "escalate",
+   "d": "to become more serious or intense",
+   "x": [
+    "A small disagreement can quickly [[escalate]] into a serious fight."
+   ],
+   "s": "Vocabulaire psychologique"
+  },
+  {
+   "id": "trigger",
+   "t": "trigger",
+   "d": "to cause a strong reaction",
+   "x": [
+    "The smell of smoke can [[trigger]] a panic attack."
+   ],
+   "s": "Vocabulaire psychologique"
+  },
+  {
+   "id": "dismiss",
+   "t": "dismiss",
+   "d": "to refuse to take something seriously",
+   "x": [
+    "Don't [[dismiss]] her feelings just because they seem small to you."
+   ],
+   "s": "Vocabulaire psychologique"
+  },
+  {
+   "id": "reassure",
+   "t": "reassure",
+   "d": "to make someone feel less worried",
+   "x": [
+    "I tried to [[reassure]] her that everything would be fine."
+   ],
+   "s": "Vocabulaire psychologique"
+  },
+  {
+   "id": "confront",
+   "t": "confront",
+   "d": "to face a difficult situation or person directly",
+   "x": [
+    "At some point, you have to [[confront]] the problem."
+   ],
+   "s": "Vocabulaire psychologique"
+  },
+  {
+   "id": "acknowledge",
+   "t": "acknowledge",
+   "d": "to accept that something is true",
+   "x": [
+    "It's important to [[acknowledge]] that you need help."
+   ],
+   "s": "Vocabulaire psychologique"
+  },
+  {
+   "id": "cope",
+   "t": "cope",
+   "d": "to manage a difficult situation",
+   "x": [
+    "She has found it hard to [[cope]] since her mother died."
+   ],
+   "s": "Vocabulaire psychologique"
+  },
+  {
+   "id": "withdraw",
+   "t": "withdraw",
+   "d": "to become less socially involved",
+   "x": [
+    "He started to [[withdraw]] and stopped answering our calls."
+   ],
+   "s": "Vocabulaire psychologique"
+  },
+  {
+   "id": "come-to-terms-with-sth",
+   "t": "come to terms with sth",
+   "d": "to gradually accept a difficult or unpleasant reality",
+   "x": [
+    "It took him years to [[come to terms with]] what had happened."
+   ],
+   "s": "Hot take : phrases pour nuancer"
+  },
+  {
+   "id": "drain",
+   "t": "drain",
+   "d": "to use up someone's energy, money, strength, or resources",
+   "x": [
+    "Constant complaining can [[drain]] the people around you."
+   ],
+   "s": "Advice clinic : conseiller"
+  },
+  {
+   "id": "wear-someone-down",
+   "t": "wear someone down",
+   "d": "to gradually make someone tired or discouraged",
+   "x": [
+    "Months of arguing had [[worn him down]]."
+   ],
+   "s": "Hot take : phrases pour nuancer"
+  },
+  {
+   "id": "turn-a-blind-eye-to",
+   "t": "turn a blind eye to",
+   "d": "to deliberately ignore something unpleasant",
+   "x": [
+    "The family chose to [[turn a blind eye to]] his drinking."
+   ],
+   "s": "Hot take : phrases pour nuancer"
+  },
+  {
+   "id": "vulnerable",
+   "t": "vulnerable",
+   "d": "easily harmed, influenced, or taken advantage of",
+   "x": [
+    "People who feel lonely are more [[vulnerable]] to bad influences."
+   ],
+   "s": "Vocabulaire psychologique"
+  },
+  {
+   "id": "be-in-denial",
+   "t": "be in denial",
+   "d": "to refuse to accept an unpleasant reality",
+   "x": [
+    "He's [[in denial]]: he still insists nothing has changed."
+   ],
+   "s": "Hot take : phrases pour nuancer"
+  },
+  {
+   "id": "rule-out",
+   "t": "rule out",
+   "d": "to decide that something is impossible, unsuitable, or not worth considering",
+   "x": [
+    "The doctors couldn't [[rule out]] a more serious problem."
+   ],
+   "s": "Advice clinic : conseiller"
+  },
+  {
+   "id": "leave-the-door-open",
+   "t": "leave the door open",
+   "d": "to allow a possibility to remain",
+   "x": [
+    "Even if he says no now, [[leave the door open]] for later."
+   ],
+   "s": "Advice clinic : conseiller"
+  }
+ ],
+ "speaking": [
+  {
+   "q": "Avoiding a painful memory can sometimes be healthier than confronting it. Do you agree?",
+   "uses": [
+    "repress-a-memory",
+    "bottle-something-up",
+    "come-to-terms-with-sth",
+    "resurface",
+    "work-through-something"
+   ]
+  },
+  {
+   "q": "People who constantly rely on others for emotional support eventually become a burden. Defend or challenge this statement.",
+   "uses": [
+    "emotional-crutch",
+    "drain",
+    "codependent",
+    "wear-someone-down",
+    "take-a-toll-on"
+   ]
+  },
+  {
+   "q": "Family members have a moral responsibility to intervene when someone clearly has psychological problems, even if that person refuses help. What do you think?",
+   "uses": [
+    "step-in",
+    "turn-a-blind-eye-to",
+    "be-at-breaking-point",
+    "have-someones-best-interests-at-heart",
+    "override-someones-wishes"
+   ]
+  },
+  {
+   "q": "People who avoid talking about painful experiences are simply making their problems worse. Defend or challenge this statement.",
+   "uses": [
+    "im-not-entirely-convinced-that",
+    "theres-some-merit-in-that-argument",
+    "id-make-a-distinction-between",
+    "that-depends-largely-on"
+   ]
+  },
+  {
+   "q": "Therapy is always the best solution for someone dealing with emotional problems. Defend or challenge this statement.",
+   "uses": [
+    "i-wouldnt-go-so-far-as-to-say",
+    "the-problem-with-that-argument-is",
+    "theres-a-case-to-be-made-for",
+    "what-complicates-matters-is"
+   ]
+  },
+  {
+   "q": "Why do some people recover from frightening experiences more quickly than others?",
+   "uses": [
+    "cope",
+    "vulnerable",
+    "that-depends-largely-on",
+    "work-through-something"
+   ]
+  },
+  {
+   "q": "Anyone who refuses professional help is in denial. Defend or challenge this statement.",
+   "uses": [
+    "be-in-denial",
+    "i-wouldnt-go-so-far-as-to-say",
+    "theres-a-case-to-be-made-for",
+    "be-receptive-to"
+   ]
+  },
+  {
+   "q": "A close friend calls you every night to talk about the same problems, and you are exhausted. What would you advise this person to do?",
+   "uses": [
+    "set-a-boundary",
+    "emotional-bandwidth",
+    "drain",
+    "ease-someone-into-something",
+    "be-mindful-of",
+    "id-be-inclined-to",
+    "what-concerns-me-is",
+    "theres-a-point-at-which"
+   ]
+  },
+  {
+   "q": "Your brother has become withdrawn and irritable, but he insists that nothing is wrong. What should the family do?",
+   "uses": [
+    "shut-down",
+    "withdraw-from-people",
+    "broach-the-subject",
+    "be-receptive-to",
+    "tread-carefully",
+    "meet-resistance",
+    "i-wouldnt-rule-out",
+    "the-difficulty-is-that",
+    "theres-only-so-much-you-can-do"
+   ]
+  },
+  {
+   "q": "A colleague is making unusual mistakes and seems emotional, but has never talked to you about it. Would you ask if they are okay?",
+   "uses": [
+    "pick-up-on-something",
+    "be-visibly-overwhelmed",
+    "reach-out-to-someone",
+    "respect-someones-privacy",
+    "read-the-situation",
+    "overstep",
+    "id-probably-approach-it-by",
+    "what-complicates-matters-is",
+    "leave-the-door-open"
+   ]
+  },
+  {
+   "q": "People often stay in unhealthy situations because… (finish the thought)",
+   "uses": [
+    "fear-of-the-unknown",
+    "become-accustomed-to",
+    "rationalize-something",
+    "cling-to",
+    "convince-yourself-that"
+   ]
+  },
+  {
+   "q": "Fear becomes dangerous when… (finish the thought)",
+   "uses": [
+    "spiral-out-of-control",
+    "distort-your-judgement",
+    "be-on-edge",
+    "feed-into",
+    "cloud-your-thinking"
+   ]
+  },
+  {
+   "q": "The problem with suppressing emotions is… (finish the thought)",
+   "uses": [
+    "bottle-something-up",
+    "resurface",
+    "build-up-over-time",
+    "manifest-itself-in",
+    "take-a-toll-on",
+    "sooner-or-later"
+   ]
+  },
+  {
+   "q": "Tell the story of Daniel, whose behaviour changed after a stressful incident, in your own words. Use the sequencing adverbs.",
+   "uses": [
+    "subtly",
+    "incrementally",
+    "noticeably",
+    "erratically",
+    "sporadically",
+    "abruptly",
+    "reluctantly"
+   ]
+  }
+ ]
+}

@@ -1,7 +1,9 @@
 // Chargement du contenu : vocabulaire des cours (un fichier par séance) et aisance à l'oral.
 
 export const DB = {
-  lessons: [],      // {num, label, title, subtitle, speaking:[{q, uses}]}
+  lessons: [],      // {num, label, title, subtitle, speaking:[{q, uses}]} : d'où vient chaque expression
+  chapters: [],     // {num, title, subtitle, ids} : l'ordre d'apprentissage, du plus facile au plus rare
+  reset: 0,         // date (ms) de la dernière remise à zéro de la progression
   items: new Map(), // id -> item (vocabulaire et mots de liaison)
   vocab: [],        // items du vocabulaire des cours
   links: [],        // mots de liaison (id préfixé « lk- »)
@@ -45,6 +47,19 @@ export async function loadData() {
     }
   }
 
+  // Chapitres : chaque expression est rangée dans un seul chapitre, du plus courant au plus rare.
+  const C = await getJSON('data/chapters.json');
+  DB.reset = Number(C.reset) || 0;
+  let order = 0;
+  for (const ch of C.chapters) {
+    DB.chapters.push({ num: ch.num, title: ch.title, subtitle: ch.subtitle || '', count: ch.ids.length });
+    ch.ids.forEach((id) => {
+      const it = DB.items.get(id);
+      if (it) { it.chapter = ch.num; it.order = ++order; }
+    });
+  }
+  DB.vocab.sort((a, b) => (a.order || 1e6) - (b.order || 1e6));
+
   const F = await getJSON('data/fluency.json');
   for (const g of F.groups) {
     DB.groups.push({ id: g.id, title: g.title, why: g.why });
@@ -62,6 +77,12 @@ export async function loadData() {
 }
 
 export const lessonOf = (n) => DB.lessons.find((l) => l.num === n);
+export const chapterOf = (n) => DB.chapters.find((c) => c.num === n);
+export function chapterName(n, withTitle = true) {
+  const c = chapterOf(n);
+  if (!c) return 'Chapitre ' + n;
+  return 'Chapitre ' + c.num + (withTitle ? ' · ' + c.title : '');
+}
 export const groupOf = (id) => DB.groups.find((g) => g.id === id);
 
 export function lessonName(n, withTitle = true) {
@@ -70,10 +91,10 @@ export function lessonName(n, withTitle = true) {
   return 'Cours ' + l.label + (withTitle ? ' · ' + l.title : '');
 }
 
-// Ensemble d'items selon la source choisie : 'vocab', 'link' ou 'all', et un cours (0 = tous).
-export function pool(src, lesson = 0) {
+// Ensemble d'items selon la source choisie : 'vocab', 'link' ou 'all', et un chapitre (0 = tous).
+export function pool(src, chapter = 0) {
   let list = src === 'link' ? DB.links : src === 'all' ? DB.vocab.concat(DB.links) : DB.vocab;
-  if (lesson && src !== 'link') list = list.filter((it) => it.kind === 'link' || it.lessons.includes(lesson));
+  if (chapter && src !== 'link') list = list.filter((it) => it.kind === 'link' || it.chapter === chapter);
   return list;
 }
 
