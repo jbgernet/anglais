@@ -331,6 +331,61 @@
   },
   {
    "num": 10,
+   "title": "Argent et consommation",
+   "subtitle": "Dépenser, économiser, résister aux promotions, parler du rapport à l'argent",
+   "ids": [
+    "disposable-income",
+    "material-possessions",
+    "impulse-purchase",
+    "impulse-buying",
+    "spend-more-than-intended",
+    "marked-down",
+    "a-genuine-bargain",
+    "too-good-to-pass-up",
+    "a-limited-time-offer",
+    "save-for-a-rainy-day",
+    "worth-the-extra-cost",
+    "built-to-last",
+    "quality-of-life",
+    "splurge-on-something",
+    "pay-in-instalments",
+    "live-beyond-your-means",
+    "buyers-remorse",
+    "once-in-a-lifetime-experience",
+    "lasting-memories",
+    "prioritise-experiences",
+    "get-more-out-of-something",
+    "a-worthwhile-investment",
+    "justify-the-expense",
+    "max-out-a-credit-card",
+    "be-financially-stretched",
+    "pay-a-premium",
+    "durability",
+    "hold-up-over-time",
+    "a-false-economy",
+    "skimp-on-something",
+    "fall-for-a-sales-pitch",
+    "perceived-saving",
+    "fleeting-pleasure",
+    "nest-egg",
+    "financial-cushion",
+    "frugal",
+    "penny-pinching",
+    "deprive-yourself",
+    "postpone-gratification",
+    "status-symbol",
+    "keep-up-appearances",
+    "social-pressure",
+    "brand-conscious",
+    "project-a-certain-image",
+    "craftsmanship",
+    "flaunt-ones-wealth",
+    "conspicuous-consumption",
+    "ostentatious"
+   ]
+  },
+  {
+   "num": 11,
    "title": "Choix, risque et contrôle",
    "subtitle": "Décider dans l'incertitude, assumer ses choix",
    "ids": [
@@ -363,7 +418,7 @@
    ]
   },
   {
-   "num": 11,
+   "num": 12,
    "title": "Vie privée, société et pouvoir",
    "subtitle": "Débattre de la surveillance, des données et du contrôle",
    "ids": [
@@ -409,7 +464,7 @@
    ]
   },
   {
-   "num": 12,
+   "num": 13,
    "title": "Santé, éthique et loi",
    "subtitle": "Le vocabulaire de la fin de vie et du débat éthique : précis mais peu courant à l'oral",
    "ids": [
@@ -446,7 +501,7 @@
    ]
   },
   {
-   "num": 13,
+   "num": 14,
    "title": "Mots rares et soutenus",
    "subtitle": "Vocabulaire de lecture et de débat : à reconnaître plus qu'à utiliser",
    "ids": [

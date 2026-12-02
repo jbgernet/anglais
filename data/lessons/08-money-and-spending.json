@@ -1,0 +1,665 @@
+{
+ "num": 8,
+ "label": "6",
+ "title": "Money & Spending",
+ "subtitle": "The choices we make: financial decisions, spending habits and consumer behaviour",
+ "entries": [
+  {
+   "id": "impulse-purchase",
+   "t": "impulse purchase",
+   "d": "something you buy suddenly, without planning or thinking about it",
+   "x": [
+    "That jacket was a pure [[impulse purchase]]: I saw it in the window and walked straight in."
+   ],
+   "s": "Buying what you can't afford"
+  },
+  {
+   "id": "buyers-remorse",
+   "t": "buyer's remorse",
+   "d": "the feeling of regret after buying something, especially something expensive",
+   "x": [
+    "I got a bad case of [[buyer's remorse]] as soon as I left the shop with the new phone."
+   ],
+   "s": "Buying what you can't afford"
+  },
+  {
+   "id": "live-beyond-your-means",
+   "t": "live beyond your means",
+   "d": "to spend more money than you earn or can afford",
+   "x": [
+    "If you use credit to pay for everyday things, you're probably [[living beyond your means]]."
+   ],
+   "s": "Buying what you can't afford"
+  },
+  {
+   "id": "be-financially-stretched",
+   "t": "be financially stretched",
+   "d": "to have very little money left after paying for everything you need",
+   "x": [
+    "With a new baby and a bigger rent, we were [[financially stretched]] for a couple of years."
+   ],
+   "s": "Buying what you can't afford"
+  },
+  {
+   "id": "justify-the-expense",
+   "t": "justify the expense",
+   "d": "to give yourself or others a good reason for spending money on something",
+   "x": [
+    "I only use it twice a year, so I can't really [[justify the expense]] of a new tent."
+   ],
+   "s": "Buying what you can't afford"
+  },
+  {
+   "id": "splurge-on-something",
+   "t": "splurge on something",
+   "d": "to spend a lot of money on something you enjoy but do not really need",
+   "x": [
+    "For our anniversary, we decided to [[splurge on]] a meal at a really good restaurant."
+   ],
+   "s": "Buying what you can't afford"
+  },
+  {
+   "id": "pay-in-instalments",
+   "t": "pay in instalments",
+   "d": "to pay for something in several smaller amounts over a period of time",
+   "x": [
+    "The sofa was too expensive to buy outright, so we [[paid in instalments]] over a year."
+   ],
+   "s": "Buying what you can't afford"
+  },
+  {
+   "id": "max-out-a-credit-card",
+   "t": "max out a credit card",
+   "d": "to spend up to the limit allowed on a credit card",
+   "x": [
+    "He [[maxed out his credit card]] during the holidays and spent months paying it back."
+   ],
+   "s": "Buying what you can't afford"
+  },
+  {
+   "id": "disposable-income",
+   "t": "disposable income",
+   "d": "the money you have left to spend after paying taxes and essential bills",
+   "x": [
+    "Once the mortgage is paid, we don't have much [[disposable income]] left."
+   ],
+   "s": "Experiences or possessions?"
+  },
+  {
+   "id": "material-possessions",
+   "t": "material possessions",
+   "d": "physical objects that someone owns, such as clothes, cars or gadgets",
+   "x": [
+    "As I get older, I care less about [[material possessions]] and more about time with my family."
+   ],
+   "s": "Experiences or possessions?"
+  },
+  {
+   "id": "lasting-memories",
+   "t": "lasting memories",
+   "d": "memories that stay with you for a long time",
+   "x": [
+    "A week of cycling along the Danube gave us [[lasting memories]] that no watch could replace."
+   ],
+   "s": "Experiences or possessions?"
+  },
+  {
+   "id": "fleeting-pleasure",
+   "t": "fleeting pleasure",
+   "d": "enjoyment that lasts only a very short time",
+   "x": [
+    "Buying new clothes gives me a [[fleeting pleasure]], but it's gone a few days later."
+   ],
+   "s": "Experiences or possessions?"
+  },
+  {
+   "id": "a-worthwhile-investment",
+   "t": "a worthwhile investment",
+   "d": "something worth the money, time or effort you put into it",
+   "x": [
+    "A good bike is [[a worthwhile investment]] if you ride it to work every day."
+   ],
+   "s": "Experiences or possessions?"
+  },
+  {
+   "id": "once-in-a-lifetime-experience",
+   "t": "once-in-a-lifetime experience",
+   "d": "something special that you will probably only do once",
+   "x": [
+    "Seeing the northern lights was a [[once-in-a-lifetime experience]]."
+   ],
+   "s": "Experiences or possessions?"
+  },
+  {
+   "id": "prioritise-experiences",
+   "t": "prioritise experiences",
+   "d": "to choose to spend money on activities and travel rather than on things",
+   "x": [
+    "Since our daughter was born, we [[prioritise experiences]] over buying more stuff."
+   ],
+   "s": "Experiences or possessions?"
+  },
+  {
+   "id": "get-more-out-of-something",
+   "t": "get more out of something",
+   "d": "to gain more benefit or enjoyment from something",
+   "x": [
+    "I [[get more out of]] a weekend away than out of any new gadget."
+   ],
+   "s": "Experiences or possessions?"
+  },
+  {
+   "id": "a-genuine-bargain",
+   "t": "a genuine bargain",
+   "d": "something that is really cheap for its quality, not just apparently cheap",
+   "x": [
+    "At half the usual price for a solid oak table, it was [[a genuine bargain]]."
+   ],
+   "s": "Discounts and special offers"
+  },
+  {
+   "id": "too-good-to-pass-up",
+   "t": "too good to pass up",
+   "d": "so attractive that you feel you cannot refuse it",
+   "x": [
+    "The offer was [[too good to pass up]], so I booked the flights that evening."
+   ],
+   "s": "Discounts and special offers"
+  },
+  {
+   "id": "marked-down",
+   "t": "marked down",
+   "d": "reduced in price",
+   "x": [
+    "All the winter coats have been [[marked down]] by thirty percent."
+   ],
+   "s": "Discounts and special offers"
+  },
+  {
+   "id": "a-limited-time-offer",
+   "t": "a limited-time offer",
+   "d": "a special price that is only available for a short period",
+   "x": [
+    "Shops use [[a limited-time offer]] to make you decide before you've really thought about it."
+   ],
+   "s": "Discounts and special offers"
+  },
+  {
+   "id": "fall-for-a-sales-pitch",
+   "t": "fall for a sales pitch",
+   "d": "to be persuaded by a salesperson's arguments, often too easily",
+   "x": [
+    "I [[fell for the sales pitch]] and came home with an extended warranty I didn't need."
+   ],
+   "s": "Discounts and special offers"
+  },
+  {
+   "id": "perceived-saving",
+   "t": "perceived saving",
+   "d": "the amount you feel you are saving, which may not be a real saving",
+   "x": [
+    "The [[perceived saving]] disappears if you buy something you never actually needed."
+   ],
+   "s": "Discounts and special offers"
+  },
+  {
+   "id": "impulse-buying",
+   "t": "impulse buying",
+   "d": "the habit of buying things suddenly, without planning",
+   "x": [
+    "One-click payment has made [[impulse buying]] easier than ever."
+   ],
+   "s": "Discounts and special offers"
+  },
+  {
+   "id": "spend-more-than-intended",
+   "t": "spend more than intended",
+   "d": "to spend more money than you had planned",
+   "x": [
+    "I went in for a pair of socks and [[spent more than intended]], as usual."
+   ],
+   "s": "Discounts and special offers"
+  },
+  {
+   "id": "pay-a-premium",
+   "t": "pay a premium",
+   "d": "to pay more than the usual price, for better quality or a special feature",
+   "x": [
+    "I'm happy to [[pay a premium]] for shoes that are made locally."
+   ],
+   "s": "Paying more for quality"
+  },
+  {
+   "id": "built-to-last",
+   "t": "built to last",
+   "d": "made strongly enough to be used for a very long time",
+   "x": [
+    "My grandfather's tools were [[built to last]]: I still use them today."
+   ],
+   "s": "Paying more for quality"
+  },
+  {
+   "id": "durability",
+   "t": "durability",
+   "d": "the ability of something to last a long time without breaking",
+   "x": [
+    "When I buy a bike, [[durability]] matters more to me than weight."
+   ],
+   "s": "Paying more for quality"
+  },
+  {
+   "id": "craftsmanship",
+   "t": "craftsmanship",
+   "d": "the skill and care with which something is made by hand",
+   "x": [
+    "You can see the [[craftsmanship]] in the stitching of this leather bag."
+   ],
+   "s": "Paying more for quality"
+  },
+  {
+   "id": "a-false-economy",
+   "t": "a false economy",
+   "d": "something that seems to save money but costs more in the long run",
+   "x": [
+    "Buying cheap tyres is [[a false economy]]: you'll replace them twice as often."
+   ],
+   "s": "Paying more for quality"
+  },
+  {
+   "id": "skimp-on-something",
+   "t": "skimp on something",
+   "d": "to spend less money or effort on something than you should",
+   "x": [
+    "Never [[skimp on]] a good mattress: you spend a third of your life on it."
+   ],
+   "s": "Paying more for quality"
+  },
+  {
+   "id": "hold-up-over-time",
+   "t": "hold up over time",
+   "d": "to stay in good condition after long use",
+   "x": [
+    "These boots have [[held up over time]] much better than I expected."
+   ],
+   "s": "Paying more for quality"
+  },
+  {
+   "id": "worth-the-extra-cost",
+   "t": "worth the extra cost",
+   "d": "good enough to justify paying more",
+   "x": [
+    "The organic version is more expensive, but I think it's [[worth the extra cost]]."
+   ],
+   "s": "Paying more for quality"
+  },
+  {
+   "id": "keep-up-appearances",
+   "t": "keep up appearances",
+   "d": "to pretend to be richer or happier than you are, so others think well of you",
+   "x": [
+    "They kept the big car just to [[keep up appearances]], even though they were struggling."
+   ],
+   "s": "Spending to impress"
+  },
+  {
+   "id": "status-symbol",
+   "t": "status symbol",
+   "d": "something people own to show that they are rich or important",
+   "x": [
+    "For some people, an expensive watch is mainly a [[status symbol]]."
+   ],
+   "s": "Spending to impress"
+  },
+  {
+   "id": "conspicuous-consumption",
+   "t": "conspicuous consumption",
+   "d": "spending money on luxury things in order to show off your wealth",
+   "x": [
+    "Social media has turned [[conspicuous consumption]] into a daily performance."
+   ],
+   "s": "Spending to impress"
+  },
+  {
+   "id": "flaunt-ones-wealth",
+   "t": "flaunt one's wealth",
+   "d": "to show off your money in an obvious way to impress people",
+   "x": [
+    "He likes to [[flaunt his wealth]] by posting photos of his holidays and cars."
+   ],
+   "s": "Spending to impress"
+  },
+  {
+   "id": "brand-conscious",
+   "t": "brand-conscious",
+   "d": "paying a lot of attention to the brands of the products you buy",
+   "x": [
+    "Teenagers are often very [[brand-conscious]] about their trainers."
+   ],
+   "s": "Spending to impress"
+  },
+  {
+   "id": "project-a-certain-image",
+   "t": "project a certain image",
+   "d": "to try to make other people see you in a particular way",
+   "x": [
+    "Some managers drive luxury cars to [[project a certain image]] of success."
+   ],
+   "s": "Spending to impress"
+  },
+  {
+   "id": "social-pressure",
+   "t": "social pressure",
+   "d": "the influence that other people have on what you do or buy",
+   "x": [
+    "A lot of spending is driven by [[social pressure]] rather than real need."
+   ],
+   "s": "Spending to impress"
+  },
+  {
+   "id": "ostentatious",
+   "t": "ostentatious",
+   "d": "expensive and showy, designed to impress people",
+   "x": [
+    "Their wedding was so [[ostentatious]] that it felt more like a show than a celebration."
+   ],
+   "s": "Spending to impress"
+  },
+  {
+   "id": "frugal",
+   "t": "frugal",
+   "d": "careful to spend as little money as possible and avoid waste",
+   "x": [
+    "My parents were very [[frugal]]: nothing was ever thrown away."
+   ],
+   "s": "Saving or enjoying life?"
+  },
+  {
+   "id": "penny-pinching",
+   "t": "penny-pinching",
+   "d": "unwilling to spend money, even when it would be reasonable to do so",
+   "x": [
+    "There's a difference between being careful with money and being [[penny-pinching]]."
+   ],
+   "s": "Saving or enjoying life?"
+  },
+  {
+   "id": "nest-egg",
+   "t": "nest egg",
+   "d": "an amount of money saved for the future",
+   "x": [
+    "We're building a small [[nest egg]] for our daughter's studies."
+   ],
+   "s": "Saving or enjoying life?"
+  },
+  {
+   "id": "financial-cushion",
+   "t": "financial cushion",
+   "d": "money kept aside to protect you if something goes wrong",
+   "x": [
+    "Having a [[financial cushion]] made it much less stressful to change jobs."
+   ],
+   "s": "Saving or enjoying life?"
+  },
+  {
+   "id": "save-for-a-rainy-day",
+   "t": "save for a rainy day",
+   "d": "to keep money for a time when you might unexpectedly need it",
+   "x": [
+    "My grandmother always told me to [[save for a rainy day]]."
+   ],
+   "s": "Saving or enjoying life?"
+  },
+  {
+   "id": "deprive-yourself",
+   "t": "deprive yourself",
+   "d": "to refuse yourself things you need or enjoy",
+   "x": [
+    "Saving is sensible, but there's no point [[depriving yourself]] of every pleasure."
+   ],
+   "s": "Saving or enjoying life?"
+  },
+  {
+   "id": "postpone-gratification",
+   "t": "postpone gratification",
+   "d": "to wait for a reward later instead of enjoying something immediately",
+   "x": [
+    "Saving for a house means you have to [[postpone gratification]] for a few years."
+   ],
+   "s": "Saving or enjoying life?"
+  },
+  {
+   "id": "strike-a-balance",
+   "t": "strike a balance",
+   "d": "to find an acceptable position between two competing interests",
+   "x": [
+    "The aim is to [[strike a balance]] between enjoying today and preparing for tomorrow."
+   ],
+   "s": "Saving or enjoying life?"
+  },
+  {
+   "id": "quality-of-life",
+   "t": "quality of life",
+   "d": "how good and comfortable your life is, including health, free time and happiness",
+   "x": [
+    "Working fewer hours cut my income but greatly improved my [[quality of life]]."
+   ],
+   "s": "Saving or enjoying life?"
+  }
+ ],
+ "speaking": [
+  {
+   "q": "Have you ever bought something you couldn't really afford? What made you buy it, and did you regret it afterwards?",
+   "uses": [
+    "impulse-purchase",
+    "buyers-remorse",
+    "live-beyond-your-means",
+    "be-financially-stretched",
+    "justify-the-expense",
+    "splurge-on-something",
+    "pay-in-instalments",
+    "max-out-a-credit-card"
+   ]
+  },
+  {
+   "q": "Why do people sometimes buy things they know they don't need?",
+   "uses": [
+    "impulse-purchase",
+    "justify-the-expense",
+    "fleeting-pleasure"
+   ]
+  },
+  {
+   "q": "Do you think people are more likely to overspend when they use credit cards rather than cash?",
+   "uses": [
+    "max-out-a-credit-card",
+    "live-beyond-your-means",
+    "spend-more-than-intended"
+   ]
+  },
+  {
+   "q": "Is there a difference between treating yourself and being financially irresponsible?",
+   "uses": [
+    "splurge-on-something",
+    "live-beyond-your-means",
+    "justify-the-expense"
+   ]
+  },
+  {
+   "q": "Do expensive possessions actually make people happier?",
+   "uses": [
+    "material-possessions",
+    "fleeting-pleasure",
+    "lasting-memories",
+    "get-more-out-of-something"
+   ]
+  },
+  {
+   "q": "Would you rather have an unforgettable holiday or an expensive watch?",
+   "uses": [
+    "once-in-a-lifetime-experience",
+    "prioritise-experiences",
+    "lasting-memories",
+    "a-worthwhile-investment",
+    "disposable-income"
+   ]
+  },
+  {
+   "q": "Do you think your priorities change as you get older?",
+   "uses": [
+    "prioritise-experiences",
+    "material-possessions",
+    "disposable-income"
+   ]
+  },
+  {
+   "q": "How easily are you tempted by discounts and special offers? Have you ever bought something simply because it was on sale?",
+   "uses": [
+    "a-genuine-bargain",
+    "too-good-to-pass-up",
+    "marked-down",
+    "a-limited-time-offer",
+    "fall-for-a-sales-pitch",
+    "spend-more-than-intended"
+   ]
+  },
+  {
+   "q": "Why do people feel they are saving money when they buy discounted products?",
+   "uses": [
+    "perceived-saving",
+    "marked-down",
+    "a-genuine-bargain"
+   ]
+  },
+  {
+   "q": "Are sales and promotions genuinely beneficial to consumers?",
+   "uses": [
+    "a-limited-time-offer",
+    "perceived-saving",
+    "fall-for-a-sales-pitch"
+   ]
+  },
+  {
+   "q": "Have online shopping platforms made impulse buying easier?",
+   "uses": [
+    "impulse-buying",
+    "spend-more-than-intended",
+    "a-limited-time-offer"
+   ]
+  },
+  {
+   "q": "Are you willing to pay considerably more for a high-quality product, or do you think expensive products are often overrated?",
+   "uses": [
+    "pay-a-premium",
+    "built-to-last",
+    "durability",
+    "craftsmanship",
+    "worth-the-extra-cost"
+   ]
+  },
+  {
+   "q": "Is buying cheap products sometimes more expensive in the long run?",
+   "uses": [
+    "a-false-economy",
+    "skimp-on-something",
+    "hold-up-over-time",
+    "durability"
+   ]
+  },
+  {
+   "q": "Do expensive brands always offer better quality?",
+   "uses": [
+    "pay-a-premium",
+    "craftsmanship",
+    "brand-conscious"
+   ]
+  },
+  {
+   "q": "What products do you think are worth spending more money on?",
+   "uses": [
+    "worth-the-extra-cost",
+    "built-to-last",
+    "skimp-on-something"
+   ]
+  },
+  {
+   "q": "Do you think some people spend money primarily to maintain a certain image or impress others? Why?",
+   "uses": [
+    "keep-up-appearances",
+    "status-symbol",
+    "project-a-certain-image",
+    "social-pressure",
+    "brand-conscious"
+   ]
+  },
+  {
+   "q": "Why do some people feel the need to display their wealth?",
+   "uses": [
+    "flaunt-ones-wealth",
+    "conspicuous-consumption",
+    "status-symbol"
+   ]
+  },
+  {
+   "q": "Has social media made people more concerned about appearing wealthy?",
+   "uses": [
+    "social-pressure",
+    "conspicuous-consumption",
+    "keep-up-appearances",
+    "project-a-certain-image"
+   ]
+  },
+  {
+   "q": "Is there a difference between enjoying luxury and showing off?",
+   "uses": [
+    "ostentatious",
+    "flaunt-ones-wealth",
+    "conspicuous-consumption"
+   ]
+  },
+  {
+   "q": "Do you think people who save too much money sometimes miss out on enjoying life? Where should we draw the line between being financially responsible and being too cautious?",
+   "uses": [
+    "frugal",
+    "penny-pinching",
+    "deprive-yourself",
+    "strike-a-balance",
+    "quality-of-life"
+   ]
+  },
+  {
+   "q": "Is it possible to be too obsessed with saving?",
+   "uses": [
+    "penny-pinching",
+    "deprive-yourself",
+    "frugal"
+   ]
+  },
+  {
+   "q": "Should people prioritise their retirement or enjoy their money while they are young?",
+   "uses": [
+    "nest-egg",
+    "postpone-gratification",
+    "strike-a-balance",
+    "quality-of-life"
+   ]
+  },
+  {
+   "q": "Is financial security worth sacrificing some of life's pleasures?",
+   "uses": [
+    "financial-cushion",
+    "save-for-a-rainy-day",
+    "deprive-yourself"
+   ]
+  },
+  {
+   "q": "Imagine you have to give someone younger than you five rules about spending and saving money. What would your five rules be?",
+   "uses": [
+    "save-for-a-rainy-day",
+    "live-beyond-your-means",
+    "a-false-economy",
+    "impulse-buying",
+    "financial-cushion"
+   ]
+  }
+ ]
+}
