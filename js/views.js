@@ -3,7 +3,7 @@
 import { DB, chapterName } from './data.js';
 import { S, counts, status, priOf, priRank, streak, merge, payload, saveSettings, STATUS_LABEL, STATUS_ORDER, PRI, PRI_ORDER } from './store.js';
 import { el, button, link, clear, cap1, exNode, chipGroup, selectField, toast, dailyPick, plural, icon } from './util.js';
-import { tts, speak, speakBtn } from './speech.js';
+import { tts, rec, speak, speakBtn, canSpeak, useRecordings } from './speech.js';
 import { entryNode, keepInView } from './itemview.js';
 import { startExercise } from './exercises.js';
 import { sync, connect, disconnect, syncNow } from './sync.js';
@@ -216,11 +216,17 @@ export function renderSettings(view, rerender) {
   // Voix
   const s2 = el('section', 'card');
   s2.append(el('h2', 'card-title', 'Voix anglaise'));
-  if (!tts.ok || !tts.voices.length) {
-    s2.append(el('p', 'note', tts.ok ? 'Aucune voix anglaise trouvée sur cet appareil.' : 'Ce navigateur ne lit pas le texte à voix haute.'));
+  if (!canSpeak()) {
+    s2.append(el('p', 'note', 'Ce navigateur ne lit pas le texte à voix haute.'));
   } else {
-    const opts = [['', 'Automatique (anglais britannique si possible)']].concat(tts.voices.map((v) => [v.voiceURI, v.name + ' · ' + v.lang]));
-    const vs = selectField('voice', 'Voix', opts, S.settings.voice, (v) => saveSettings({ voice: v }));
+    const opts = [];
+    if (rec.ids.size) opts.push(['', 'Voix enregistrée (Google, britannique)']);
+    if (tts.ok) {
+      opts.push([rec.ids.size ? 'auto' : '', 'Voix de l’appareil (anglais britannique si possible)']);
+      tts.voices.forEach((v) => opts.push([v.voiceURI, v.name + ' · ' + v.lang]));
+    }
+    const cur = !rec.ids.size && S.settings.voice === 'auto' ? '' : S.settings.voice;
+    const vs = selectField('voice', 'Voix', opts, cur, (v) => { saveSettings({ voice: v }); rerender(); });
     const rate = el('div', 'field');
     const rl = el('label', null, 'Vitesse');
     rl.htmlFor = 'rate';
@@ -230,7 +236,9 @@ export function renderSettings(view, rerender) {
     rate.append(rl, ri);
     const g = el('div', 'setup-grid');
     g.append(vs.field, rate);
-    s2.append(g, button('Tester la voix', 'btn', () => speak('Having said that, I tend to think it is worth trying.')));
+    s2.append(g);
+    if (useRecordings()) s2.append(el('p', 'note', 'La même voix réaliste sur tous les appareils. Une phrase pas encore enregistrée est lue par la voix de l’appareil.'));
+    s2.append(button('Tester la voix', 'btn', () => speak('Having said that, I tend to think it is worth trying.')));
   }
   view.append(s2);
 

@@ -7,7 +7,8 @@
 - data/chapters.json range chaque expression dans un seul chapitre (aucune oubliée, aucune inconnue) ;
 - les questions d'oral ne citent que des expressions existantes ;
 - aucun identifiant de l'ancien carnet n'a disparu (sinon la progression importée se perd) ;
-- les détecteurs d'erreurs de data/fluency.json repèrent la phrase fautive et pas la bonne.
+- les détecteurs d'erreurs de data/fluency.json repèrent la phrase fautive et pas la bonne ;
+- chaque phrase prononcée par l'app a son enregistrement dans audio/ (tools/make_audio.py).
 """
 import io, json, re, sys
 from pathlib import Path
@@ -108,6 +109,17 @@ for p in F["pitfalls"]:
             err(f"fluency : le détecteur de « {p['id']} » ne repère pas la phrase fautive")
         if rx.search(p["right"]):
             err(f"fluency : le détecteur de « {p['id']} » se déclenche sur la bonne phrase")
+
+# Voix enregistrée : chaque phrase que l'app prononce doit avoir son mp3 (sinon voix de l'appareil).
+sys.path.insert(0, str(ROOT / "tools"))
+from make_audio import texts, fnv
+try:
+    have = set(load("audio/index.json")["ids"])
+except Exception:
+    have = set()
+missing = [t for t in texts() if fnv(t) not in have or not (ROOT / "audio" / (fnv(t) + ".mp3")).exists()]
+if missing:
+    err(f"audio : {len(missing)} phrase(s) sans enregistrement (ex. « {missing[0][:60]} ») : lancer python3 tools/make_audio.py")
 
 total = len(ids)
 if errors:

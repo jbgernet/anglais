@@ -17,6 +17,9 @@ Je suis francophone, niveau B1-B2. L'interface est en français, le contenu à a
 - `data/fluency.json` : mots de liaison, astuces, pièges, sujets d'oral avec réponses modèles.
 - `data/legacy-ids.json` : correspondance avec les identifiants de l'ancien carnet (e001…). Ne pas modifier.
 - `tools/check_data.py` : vérification du contenu, à lancer avant chaque commit.
+- `audio/` : enregistrements mp3 de chaque phrase prononcée, faits par `tools/make_audio.py` avec une voix
+  Google Cloud Text-to-Speech (en-GB Chirp 3 HD). Nom = empreinte FNV-1a du texte (même calcul dans `js/speech.js`).
+  `audio/index.json` liste ceux qui existent ; sans enregistrement, l'app utilise la voix de l'appareil.
 - `sw.js` : fonctionnement hors connexion. Incrémenter `CACHE` (anglais-v2, v3…) quand on change le code.
 
 ## Ajouter une séance de cours (cas le plus fréquent)
@@ -56,8 +59,10 @@ Je fournis la fiche du cours (PDF ou texte). Pour l'ajouter :
    - `speaking` : les questions d'oral du support, avec les `id` des expressions qu'elles font employer.
 2. Ajouter le nom du fichier à la fin de `data/lessons/index.json`.
 3. Ranger chaque NOUVELLE expression dans `data/chapters.json` : choisir le chapitre qui lui convient et la place selon sa facilité et sa fréquence à l'oral (les plus faciles et courantes d'abord). Ne pas toucher `reset`.
-4. Lancer `python3 tools/check_data.py` et corriger jusqu'à « tout est cohérent ».
-5. Commit et push sur `main` : GitHub Pages publie en une à deux minutes.
+4. Lancer `python3 tools/make_audio.py` : enregistre avec la voix Google les phrases nouvelles
+   (et supprime celles qui ne servent plus). Clé : variable `GOOGLE_TTS_API_KEY` de l'environnement.
+5. Lancer `python3 tools/check_data.py` et corriger jusqu'à « tout est cohérent ».
+6. Commit et push sur `main` : GitHub Pages publie en une à deux minutes.
 
 Règle d'or : ne jamais renommer ni supprimer l'`id` d'une expression existante. La progression est rangée par `id`.
 
@@ -76,6 +81,8 @@ Remise à zéro : pour effacer tous les statuts (nouveau / à revoir / en cours 
 ## Principes
 
 - Pas de dépendance, pas d'étape de compilation : les fichiers du dépôt sont servis tels quels.
+- La voix enregistrée reste gratuite : seuls les textes nouveaux sont envoyés à Google (quota gratuit d'un
+  million de caractères par mois pour les voix Chirp 3 HD ; tout le contenu actuel en fait environ 60 000).
 - La correction par IA reste gratuite : l'app ouvre `https://claude.ai/new?q=…` avec la consigne
   (abonnement Pro), jamais l'API payante.
 - Progression : `localStorage` + Gist privé (jeton saisi dans Réglages, jamais dans le dépôt, qui est public).
