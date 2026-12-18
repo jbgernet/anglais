@@ -1,11 +1,13 @@
 // Service worker : l'app s'ouvre même sans connexion (dernière version connue).
 // Réseau d'abord, pour toujours avoir le dernier contenu ; cache si hors connexion.
-const CACHE = 'anglais-v3';
+const CACHE = 'anglais-v4';
+// Les enregistrements ne changent jamais (leur nom vient du texte) : cache à part, gardé entre les versions.
+const AUDIO = 'anglais-audio';
 const SHELL = [
-  './', 'index.html', 'css/app.css?v=3', 'js/main.js?v=3',
+  './', 'index.html', 'css/app.css?v=4', 'js/main.js?v=4',
   'js/util.js', 'js/data.js', 'js/store.js', 'js/sync.js', 'js/speech.js',
   'js/itemview.js', 'js/exercises.js', 'js/speak.js', 'js/views.js',
-  'data/lessons/index.json', 'data/chapters.json', 'data/fluency.json', 'data/legacy-ids.json',
+  'data/lessons/index.json', 'data/chapters.json', 'data/fluency.json', 'data/legacy-ids.json', 'audio/index.json',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
 ];
 
@@ -15,13 +17,20 @@ self.addEventListener('install', (e) => {
 
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys()
-    .then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+    .then((ks) => Promise.all(ks.filter((k) => k !== CACHE && k !== AUDIO).map((k) => caches.delete(k))))
     .then(() => self.clients.claim()));
 });
 
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+  if (/\/audio\/[0-9a-f]{8}\.mp3$/.test(url.pathname)) {
+    e.respondWith(caches.open(AUDIO).then((c) => c.match(e.request).then((hit) => hit || fetch(e.request).then((r) => {
+      if (r.ok) c.put(e.request, r.clone());
+      return r;
+    }))));
+    return;
+  }
   e.respondWith(
     // no-cache : toujours revalider auprès du serveur, pour ne jamais garder une ancienne version du code.
     fetch(e.request.url, { cache: 'no-cache', credentials: 'same-origin' }).then((res) => {

@@ -3,7 +3,7 @@
 import { DB, pool, chapterName } from './data.js';
 import { S, status, isDue, box, priRank, grade, hasPri, counts, saveSettings, STATUS_LABEL } from './store.js';
 import { el, button, link, clear, shuffle, cap1, exNode, formOf, canon, chipGroup, selectField, announce, plural } from './util.js';
-import { speak, speakBtn, tts } from './speech.js';
+import { speak, speakBtn, canSpeak } from './speech.js';
 
 export const LEVELS = [
   { n: 1, label: 'Reconnaître', hint: 'Pour découvrir les expressions et les fixer en mémoire.' },
@@ -179,7 +179,7 @@ function renderHub(view, rerender) {
     TYPES.filter((t) => t.level === L.n).forEach((t) => {
       const a = el('a', 'type-card');
       a.href = '#/exercices/' + t.id;
-      const disabled = t.tts && !tts.ok;
+      const disabled = t.tts && !canSpeak();
       if (disabled) { a.removeAttribute('href'); a.classList.add('off'); a.setAttribute('aria-disabled', 'true'); }
       a.append(el('b', null, t.label), el('span', null, disabled ? 'Votre navigateur ne sait pas lire l’anglais à voix haute.' : t.desc));
       a.addEventListener('click', () => { if (!disabled) startExercise(t.id); });

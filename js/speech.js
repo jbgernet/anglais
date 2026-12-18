@@ -1,10 +1,45 @@
-// Voix : lecture à voix haute (synthèse) et transcription du micro (reconnaissance vocale).
-// Les deux sont fournies par le navigateur, gratuitement.
+// Voix : lecture à voix haute et transcription du micro (reconnaissance vocale).
+// Lecture : d'abord les enregistrements faits avec une voix Google réaliste (dossier audio/,
+// créés par tools/make_audio.py), sinon la synthèse vocale de l'appareil. Tout est gratuit.
 
-import { S } from './store.js';
+import { S, saveSettings } from './store.js';
 import { button, icon, plainEx } from './util.js';
 
 export const tts = { ok: typeof window !== 'undefined' && 'speechSynthesis' in window, voices: [] };
+
+// Enregistrements disponibles : audio/index.json liste leurs identifiants.
+export const rec = { ids: new Set(), voice: '' };
+const AU = typeof Audio !== 'undefined' ? new Audio() : null;
+if (AU) AU.preload = 'auto';
+const blobs = {};
+let tok = 0;
+// Un court silence joué tout de suite garde l'autorisation de son sur iPhone pendant le téléchargement.
+const SIL = 'data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//NwwAAAAAAAAAAAAEluZm8AAAAPAAAABgAAAykAWlpaWlpaWlpaWlpaWlpaWnt7e3t7e3t7e3t7e3t7e3t7nJycnJycnJycnJycnJycnL29vb29vb29vb29vb29vb293t7e3t7e3t7e3t7e3t7e3t7/////////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQCowAAAAAAAAMpso+sIAAAAAAAAAAAAAAAAAD/80DEAAAAA0gAAAAATEFNRTMuMTAwVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsRbAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=';
+
+// Texte réellement prononcé (même transformation que clean() dans tools/make_audio.py).
+const spoken = (t) => plainEx(String(t)).replace(/…/g, ', ').trim();
+// Identifiant d'un enregistrement : FNV-1a 32 bits du texte (même calcul que fnv() dans tools/make_audio.py).
+export function audioId(t) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  return h.toString(16).padStart(8, '0');
+}
+
+export async function loadRecordings() {
+  try {
+    const r = await fetch('audio/index.json', { cache: 'no-cache' });
+    if (!r.ok) return;
+    const j = await r.json();
+    rec.ids = new Set(j.ids || []);
+    rec.voice = j.voice || '';
+    // Première fois que des enregistrements existent : on passe à la voix enregistrée, une seule fois.
+    if (rec.ids.size && !S.settings.recInit) saveSettings({ voice: '', recInit: 1 });
+  } catch (e) { /* pas d'enregistrements : voix de l'appareil */ }
+}
+
+// Réglage « voice » : '' = voix enregistrée (sinon automatique), 'auto' = voix de l'appareil, ou un voiceURI.
+export const useRecordings = () => !S.settings.voice && rec.ids.size > 0;
+export const canSpeak = () => tts.ok || rec.ids.size > 0;
 
 export function initVoices(onReady) {
   if (!tts.ok) return;
@@ -23,16 +58,46 @@ function pickVoice() {
     || tts.voices[0] || null;
 }
 
-export function speak(text) {
+const rate = () => Number(S.settings.rate) || 0.95;
+
+function playUrl(url, r) {
+  AU.src = url;
+  AU.defaultPlaybackRate = r;
+  AU.playbackRate = r;
+  return AU.play();
+}
+
+function synth(t) {
   if (!tts.ok) return false;
   speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(plainEx(text).replace(/…/g, ', '));
+  const u = new SpeechSynthesisUtterance(t);
   const v = pickVoice();
   if (v) u.voice = v;
   u.lang = v ? v.lang : 'en-GB';
-  u.rate = Number(S.settings.rate) || 0.95;
+  u.rate = rate();
   speechSynthesis.speak(u);
   return true;
+}
+
+export function speak(text) {
+  const t = spoken(text);
+  const id = audioId(t);
+  const my = ++tok;
+  if (AU) { try { AU.pause(); } catch (e) { /* rien */ } }
+  if (useRecordings() && AU && rec.ids.has(id)) {
+    if (tts.ok) speechSynthesis.cancel();
+    // Vitesse : 0,95 (le réglage par défaut) correspond à la vitesse normale de l'enregistrement.
+    const r = rate() / 0.95;
+    if (blobs[id]) { playUrl(blobs[id], r).catch(() => synth(t)); return true; }
+    playUrl(SIL, 1).catch(() => {});
+    // Le fichier passe par le service worker, qui le garde pour l'usage hors connexion.
+    fetch('audio/' + id + '.mp3')
+      .then((x) => { if (!x.ok) throw new Error(x.status); return x.blob(); })
+      .then((b) => { blobs[id] = URL.createObjectURL(b); if (my === tok) return playUrl(blobs[id], r); })
+      .catch(() => { if (my === tok) synth(t); });
+    return true;
+  }
+  return synth(t);
 }
 
 export function speakBtn(text, label = 'Écouter') {
@@ -40,7 +105,7 @@ export function speakBtn(text, label = 'Écouter') {
   b.append(icon('speaker'));
   b.setAttribute('aria-label', label + ' : ' + plainEx(text));
   b.title = label;
-  b.hidden = !tts.ok;
+  b.hidden = !canSpeak();
   b.addEventListener('click', (e) => { e.stopPropagation(); speak(text); });
   return b;
 }

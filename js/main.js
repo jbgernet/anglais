@@ -3,7 +3,7 @@
 import { DB, loadData } from './data.js';
 import { load, onChange, applyReset } from './store.js';
 import { initSync, onSync, sync } from './sync.js';
-import { initVoices } from './speech.js';
+import { initVoices, loadRecordings } from './speech.js';
 import { $, el, clear } from './util.js';
 import { renderHome, renderVocab, renderSettings } from './views.js';
 import { renderExercises } from './exercises.js';
@@ -63,7 +63,7 @@ function syncDot() {
 async function boot() {
   load();
   try {
-    await loadData();
+    await Promise.all([loadData(), loadRecordings()]);
   } catch (e) {
     clear(view);
     view.append(el('h1', 'page-title', 'Chargement impossible'),

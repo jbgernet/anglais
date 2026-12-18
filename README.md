@@ -21,6 +21,8 @@ et gagner en aisance à l'oral.
 - Le contenu est dans `data/` : un fichier par séance de cours dans `data/lessons/` (d'où viennent les expressions), `data/chapters.json` (l'ordre d'apprentissage : chaque expression est dans un chapitre), et `data/fluency.json` pour l'oral.
 - La progression est gardée sur chaque appareil et, si on le souhaite, synchronisée dans un **Gist privé**
   du compte GitHub (Réglages → Synchroniser avec GitHub). Le jeton n'est jamais écrit dans ce dépôt public.
+- La prononciation utilise une voix britannique réaliste enregistrée à l'avance (Google Cloud, quota gratuit),
+  dans `audio/` ; la voix de l'appareil reste disponible dans Réglages.
 - La correction des réponses orales ouvre une conversation Claude pré-remplie : elle passe par l'abonnement,
   sans clé API.
 
