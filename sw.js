@@ -1,12 +1,13 @@
 // Service worker : l'app s'ouvre même sans connexion (dernière version connue).
 // Réseau d'abord, pour toujours avoir le dernier contenu ; cache si hors connexion.
-const CACHE = 'anglais-v4';
+const CACHE = 'anglais-v5';
 // Les enregistrements ne changent jamais (leur nom vient du texte) : cache à part, gardé entre les versions.
-const AUDIO = 'anglais-audio';
+// Changer de nom quand on change de voix, pour libérer la place prise par l'ancienne.
+const AUDIO = 'anglais-audio-2';
 const SHELL = [
-  './', 'index.html', 'css/app.css?v=4', 'js/main.js?v=4',
+  './', 'index.html', 'css/app.css?v=5', 'js/main.js?v=5',
   'js/util.js', 'js/data.js', 'js/store.js', 'js/sync.js', 'js/speech.js',
-  'js/itemview.js', 'js/exercises.js', 'js/speak.js', 'js/views.js',
+  'js/itemview.js', 'js/exercises.js', 'js/speak.js', 'js/dialogue.js', 'js/views.js',
   'data/lessons/index.json', 'data/chapters.json', 'data/fluency.json', 'data/legacy-ids.json', 'audio/index.json',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
 ];

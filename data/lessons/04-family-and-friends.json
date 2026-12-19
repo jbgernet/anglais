@@ -83,5 +83,70 @@
   {"q": "Should friends always return favours?", "uses": ["it-cuts-both-ways", "reciprocity", "come-to-think-of-it", "all-things-considered"]},
   {"q": "Is saying no to family selfish?", "uses": ["acquiesce", "but-then-again", "for-all-that", "youre-under-no-obligation-to"]},
   {"q": "How do you know when you've done enough?", "uses": ["thats-easier-said-than-done", "if-anything", "from-where-i-stand", "fair-enough", "when-all-is-said-and-done"]}
- ]
+ ],
+ "dialogue": {
+  "title": "A cousin on the couch",
+  "subtitle": "Sarah's cousin wants to stay for a month",
+  "a": "Sarah",
+  "b": "Mike",
+  "lines": [
+   {
+    "who": "a",
+    "text": "My cousin asked if he could stay with us for a month. It's [[a big ask]]."
+   },
+   {
+    "who": "b",
+    "text": "A month? Wow. What did you say?"
+   },
+   {
+    "who": "a",
+    "text": "Nothing yet. [[From where I stand]], family should help each other. [[That said]], our apartment is tiny."
+   },
+   {
+    "who": "b",
+    "text": "[[To be fair]], he did help you move last year. [[It cuts both ways]]."
+   },
+   {
+    "who": "a",
+    "text": "I know. I don't want to [[take him for granted]], but I can't [[overextend myself]] either."
+   },
+   {
+    "who": "b",
+    "text": "Maybe offer two weeks? [[You have to draw the line somewhere]]."
+   },
+   {
+    "who": "a",
+    "text": "True. [[Mind you]], my mother would say [[blood is thicker than water]]."
+   },
+   {
+    "who": "b",
+    "text": "[[I can see where she's coming from]]. But [[you're under no obligation to]] say yes."
+   },
+   {
+    "who": "a",
+    "text": "[[Fair enough]]. [[All things considered]], two weeks sounds reasonable. I'll just tell him tonight."
+   },
+   {
+    "who": "b",
+    "text": "[[That's easier said than done]]! Good luck."
+   }
+  ],
+  "uses": [
+   "a-big-ask",
+   "from-where-i-stand",
+   "that-said",
+   "to-be-fair",
+   "it-cuts-both-ways",
+   "take-someone-for-granted",
+   "overextend-yourself",
+   "you-have-to-draw-the-line-somewhere",
+   "mind-you",
+   "blood-is-thicker-than-water",
+   "i-can-see-where-theyre-coming-from",
+   "youre-under-no-obligation-to",
+   "fair-enough",
+   "all-things-considered",
+   "thats-easier-said-than-done"
+  ]
+ }
 }

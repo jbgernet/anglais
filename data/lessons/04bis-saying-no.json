@@ -198,5 +198,67 @@
     "have-your-plate-full"
    ]
   }
- ]
+ ],
+ "dialogue": {
+  "title": "One project too many",
+  "subtitle": "Mike's boss wants him to lead another project",
+  "a": "Sarah",
+  "b": "Mike",
+  "lines": [
+   {
+    "who": "b",
+    "text": "My boss asked me to lead another project. I already [[have my plate full]]."
+   },
+   {
+    "who": "a",
+    "text": "So [[turn it down]]. You're allowed to say no."
+   },
+   {
+    "who": "b",
+    "text": "I know, but she [[put me on the spot]] in front of the whole team. [[My heart sank]]."
+   },
+   {
+    "who": "a",
+    "text": "Honestly, that was a bit [[out of line]]."
+   },
+   {
+    "who": "b",
+    "text": "Maybe. I always [[go out of my way]] to help, and then I end up feeling [[resentful]]."
+   },
+   {
+    "who": "a",
+    "text": "That's the problem. If you say yes just to [[placate]] people, you'll [[kick yourself]] later."
+   },
+   {
+    "who": "b",
+    "text": "So what should I tell her?"
+   },
+   {
+    "who": "a",
+    "text": "It [[boils down to]] priorities. Ask her which project should wait."
+   },
+   {
+    "who": "b",
+    "text": "That's smart. Then she can't say I'm refusing things [[willy-nilly]]."
+   },
+   {
+    "who": "a",
+    "text": "Exactly. And on Friday, you can finally [[kick back]]."
+   }
+  ],
+  "uses": [
+   "have-your-plate-full",
+   "turn-down",
+   "put-someone-on-the-spot",
+   "your-heart-sinks",
+   "out-of-line",
+   "go-out-of-your-way",
+   "resentful",
+   "placate",
+   "kick-yourself",
+   "boil-down-to",
+   "willy-nilly",
+   "kick-back"
+  ]
+ }
 }

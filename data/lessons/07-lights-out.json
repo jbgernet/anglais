@@ -939,5 +939,72 @@
     "reluctantly"
    ]
   }
- ]
+ ],
+ "dialogue": {
+  "title": "Worried about a sister",
+  "subtitle": "How to help someone who is shutting everyone out",
+  "a": "Sarah",
+  "b": "Mike",
+  "lines": [
+   {
+    "who": "a",
+    "text": "I'm worried about my sister. Since the divorce, she's become really [[withdrawn]]."
+   },
+   {
+    "who": "b",
+    "text": "Has she talked about it at all? Some people [[bottle things up]] for months."
+   },
+   {
+    "who": "a",
+    "text": "Not really. She's [[irritable]] and [[on edge]] all the time. I think she's [[at breaking point]]."
+   },
+   {
+    "who": "b",
+    "text": "Then maybe it's time to [[reach out to]] her. But [[tread carefully]]."
+   },
+   {
+    "who": "a",
+    "text": "How do I even [[broach the subject]]? She gets [[defensive]] so fast."
+   },
+   {
+    "who": "b",
+    "text": "[[I'd probably approach it by]] asking about something small first. [[Ease her into]] it."
+   },
+   {
+    "who": "a",
+    "text": "And what if she [[shuts down]]?"
+   },
+   {
+    "who": "b",
+    "text": "Then [[respect her privacy]], but [[leave the door open]]. She'll know you're there."
+   },
+   {
+    "who": "a",
+    "text": "You're right. I just don't want to [[overstep]]."
+   },
+   {
+    "who": "b",
+    "text": "[[I wouldn't go so far as to say]] you'd be overstepping. You [[have her best interests at heart]]."
+   }
+  ],
+  "uses": [
+   "withdrawn",
+   "bottle-something-up",
+   "irritable",
+   "be-on-edge",
+   "be-at-breaking-point",
+   "reach-out-to-someone",
+   "tread-carefully",
+   "broach-the-subject",
+   "defensive",
+   "id-probably-approach-it-by",
+   "ease-someone-into-something",
+   "shut-down",
+   "respect-someones-privacy",
+   "leave-the-door-open",
+   "overstep",
+   "i-wouldnt-go-so-far-as-to-say",
+   "have-someones-best-interests-at-heart"
+  ]
+ }
 }

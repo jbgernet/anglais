@@ -446,5 +446,66 @@
     "err-on-the-side-of-caution"
    ]
   }
- ]
+ ],
+ "dialogue": {
+  "title": "A running app",
+  "subtitle": "What your running app reveals about you",
+  "a": "Sarah",
+  "b": "Mike",
+  "lines": [
+   {
+    "who": "a",
+    "text": "Did you know your running app shares your routes publicly by default?"
+   },
+   {
+    "who": "b",
+    "text": "Really? I had no idea. I guess it was [[buried in the fine print]]."
+   },
+   {
+    "who": "a",
+    "text": "Exactly. Anyone could [[piece together]] where you live and when you're out."
+   },
+   {
+    "who": "b",
+    "text": "That's creepy. So I've basically been [[leaving a digital trail]] every morning."
+   },
+   {
+    "who": "a",
+    "text": "And it's not just you. Companies [[keep tabs on]] all of us, and then they [[pass it on]] to advertisers."
+   },
+   {
+    "who": "b",
+    "text": "Honestly, I thought the convenience [[outweighed]] the risks."
+   },
+   {
+    "who": "a",
+    "text": "Until that information [[falls into the wrong hands]]. It could [[come back to haunt you]]."
+   },
+   {
+    "who": "b",
+    "text": "Okay, you've got a point. I'll [[opt out of]] the sharing tonight."
+   },
+   {
+    "who": "a",
+    "text": "Good idea. Personally, I [[draw the line at]] apps that want access to my microphone."
+   },
+   {
+    "who": "b",
+    "text": "Fair enough. From now on, I'll [[think twice before]] I click accept."
+   }
+  ],
+  "uses": [
+   "bury-something-in-the-fine-print",
+   "piece-something-together",
+   "leave-a-digital-trail",
+   "keep-tabs-on-someone",
+   "pass-something-on",
+   "outweigh",
+   "fall-into-the-wrong-hands",
+   "come-back-to-haunt-someone",
+   "opt-out-of",
+   "draw-the-line-at",
+   "think-twice-before"
+  ]
+ }
 }

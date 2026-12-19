@@ -1106,5 +1106,67 @@
     "walk-a-fine-line-between"
    ]
   }
- ]
+ ],
+ "dialogue": {
+  "title": "After the interview",
+  "subtitle": "Mike didn't get the job he wanted",
+  "a": "Sarah",
+  "b": "Mike",
+  "lines": [
+   {
+    "who": "a",
+    "text": "You seem a bit down. Is it the job thing?"
+   },
+   {
+    "who": "b",
+    "text": "Yeah, I didn't get it. I know I shouldn't [[take it personally]], but I'm starting to [[lose heart]]."
+   },
+   {
+    "who": "a",
+    "text": "Come on, you made it to the final round. That's not nothing. Don't [[dwell on]] it."
+   },
+   {
+    "who": "b",
+    "text": "Easy to say. Every time I get close, [[self-doubt creeps in]]."
+   },
+   {
+    "who": "a",
+    "text": "Setbacks happen to everyone. You'll [[bounce back]]. You always do."
+   },
+   {
+    "who": "b",
+    "text": "Maybe. Part of me thinks I should just [[cut my losses]] and stay where I am."
+   },
+   {
+    "who": "a",
+    "text": "Or you could [[take stock]], [[map out a course of action]], and apply again in a few months."
+   },
+   {
+    "who": "b",
+    "text": "I suppose a job like that is still [[within reach]]."
+   },
+   {
+    "who": "a",
+    "text": "Exactly. Just [[play the long game]]. It'll [[pay off]] eventually."
+   },
+   {
+    "who": "b",
+    "text": "Thanks, Sarah. You always manage to [[buoy me up]]."
+   }
+  ],
+  "uses": [
+   "take-something-personally",
+   "lose-heart",
+   "dwell-on",
+   "self-doubt-creeps-in",
+   "bounce-back",
+   "cut-your-losses",
+   "take-stock",
+   "map-out-a-course-of-action",
+   "within-reach",
+   "play-the-long-game",
+   "pay-off",
+   "buoy-someone-up"
+  ]
+ }
 }
