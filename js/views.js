@@ -220,9 +220,9 @@ export function renderSettings(view, rerender) {
     s2.append(el('p', 'note', 'Ce navigateur ne lit pas le texte à voix haute.'));
   } else {
     const opts = [];
-    if (rec.ids.size) opts.push(['', 'Voix enregistrée (Google, britannique)']);
+    if (rec.ids.size) opts.push(['', 'Voix enregistrée (Google, américaine)']);
     if (tts.ok) {
-      opts.push([rec.ids.size ? 'auto' : '', 'Voix de l’appareil (anglais britannique si possible)']);
+      opts.push([rec.ids.size ? 'auto' : '', 'Voix de l’appareil (anglais américain si possible)']);
       tts.voices.forEach((v) => opts.push([v.voiceURI, v.name + ' · ' + v.lang]));
     }
     const cur = !rec.ids.size && S.settings.voice === 'auto' ? '' : S.settings.voice;

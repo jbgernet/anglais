@@ -661,5 +661,69 @@
     "financial-cushion"
    ]
   }
- ]
+ ],
+ "dialogue": {
+  "title": "A new jacket",
+  "subtitle": "Sarah comes home with a bargain",
+  "a": "Sarah",
+  "b": "Mike",
+  "lines": [
+   {
+    "who": "a",
+    "text": "Look what I bought! It was [[marked down]] by sixty percent."
+   },
+   {
+    "who": "b",
+    "text": "Nice. Did you actually need another jacket, though?"
+   },
+   {
+    "who": "a",
+    "text": "Well, no. But it was [[too good to pass up]]."
+   },
+   {
+    "who": "b",
+    "text": "Sounds like an [[impulse purchase]] to me. Any [[buyer's remorse]] yet?"
+   },
+   {
+    "who": "a",
+    "text": "A little. My credit card is almost [[maxed out]]."
+   },
+   {
+    "who": "b",
+    "text": "Careful. You don't want to [[live beyond your means]]."
+   },
+   {
+    "who": "a",
+    "text": "I know, you're so [[frugal]]. What do you ever [[splurge on]]?"
+   },
+   {
+    "who": "b",
+    "text": "Travel, mostly. I'd rather pay for [[lasting memories]] than [[material possessions]]."
+   },
+   {
+    "who": "a",
+    "text": "Fair. But buying cheap is often [[a false economy]]. This jacket is [[built to last]]."
+   },
+   {
+    "who": "b",
+    "text": "Okay, okay. Just keep a [[nest egg]] and [[save for a rainy day]]."
+   }
+  ],
+  "uses": [
+   "marked-down",
+   "too-good-to-pass-up",
+   "impulse-purchase",
+   "buyers-remorse",
+   "max-out-a-credit-card",
+   "live-beyond-your-means",
+   "frugal",
+   "splurge-on-something",
+   "lasting-memories",
+   "material-possessions",
+   "a-false-economy",
+   "built-to-last",
+   "nest-egg",
+   "save-for-a-rainy-day"
+  ]
+ }
 }

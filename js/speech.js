@@ -8,7 +8,7 @@ import { button, icon, plainEx } from './util.js';
 export const tts = { ok: typeof window !== 'undefined' && 'speechSynthesis' in window, voices: [] };
 
 // Enregistrements disponibles : audio/index.json liste leurs identifiants.
-export const rec = { ids: new Set(), voice: '' };
+export const rec = { ids: new Set(), voice: '', voiceB: '' };
 const AU = typeof Audio !== 'undefined' ? new Audio() : null;
 if (AU) AU.preload = 'auto';
 const blobs = {};
@@ -32,6 +32,7 @@ export async function loadRecordings() {
     const j = await r.json();
     rec.ids = new Set(j.ids || []);
     rec.voice = j.voice || '';
+    rec.voiceB = j.voiceB || '';
     // Première fois que des enregistrements existent : on passe à la voix enregistrée, une seule fois.
     if (rec.ids.size && !S.settings.recInit) saveSettings({ voice: '', recInit: 1 });
   } catch (e) { /* pas d'enregistrements : voix de l'appareil */ }
@@ -54,7 +55,7 @@ export function initVoices(onReady) {
 function pickVoice() {
   const want = S.settings.voice;
   return tts.voices.find((v) => v.voiceURI === want)
-    || tts.voices.find((v) => /en[-_]GB/i.test(v.lang))
+    || tts.voices.find((v) => /en[-_]US/i.test(v.lang))
     || tts.voices[0] || null;
 }
 
@@ -67,37 +68,65 @@ function playUrl(url, r) {
   return AU.play();
 }
 
-function synth(t) {
-  if (!tts.ok) return false;
+// Fin de la lecture en cours : true si elle est allée au bout, false si une autre l'a interrompue.
+let finish = null;
+function settle(v) { const f = finish; finish = null; if (f) f(v); }
+if (AU) {
+  AU.addEventListener('ended', () => { if (AU.src.startsWith('blob:')) settle(true); });
+  AU.addEventListener('error', () => { if (AU.src.startsWith('blob:')) settle(true); });
+}
+
+function synth(t, who, my) {
+  if (!tts.ok) { settle(false); return false; }
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(t);
   const v = pickVoice();
   if (v) u.voice = v;
-  u.lang = v ? v.lang : 'en-GB';
+  u.lang = v ? v.lang : 'en-US';
   u.rate = rate();
+  if (who === 'B') u.pitch = 0.75; // second personnage des dialogues : voix plus grave
+  u.onend = u.onerror = () => { if (my === tok) settle(true); };
   speechSynthesis.speak(u);
   return true;
 }
 
-export function speak(text) {
+// Lit un texte. who : 'A' (voix principale, féminine) ou 'B' (second rôle des dialogues, masculine).
+// Renvoie une promesse : true quand la lecture est finie, false si elle a été interrompue.
+export function say(text, who = 'A') {
+  settle(false);
+  const done = new Promise((res) => { finish = res; });
   const t = spoken(text);
-  const id = audioId(t);
+  const id = audioId(who === 'A' ? t : '[' + who + '] ' + t);
   const my = ++tok;
   if (AU) { try { AU.pause(); } catch (e) { /* rien */ } }
   if (useRecordings() && AU && rec.ids.has(id)) {
     if (tts.ok) speechSynthesis.cancel();
     // Vitesse : 0,95 (le réglage par défaut) correspond à la vitesse normale de l'enregistrement.
     const r = rate() / 0.95;
-    if (blobs[id]) { playUrl(blobs[id], r).catch(() => synth(t)); return true; }
+    if (blobs[id]) { playUrl(blobs[id], r).catch(() => synth(t, who, my)); return done; }
     playUrl(SIL, 1).catch(() => {});
     // Le fichier passe par le service worker, qui le garde pour l'usage hors connexion.
-    fetch('audio/' + id + '.mp3')
+    // ?v= : la voix, pour ne jamais rejouer un ancien enregistrement gardé en cache.
+    fetch('audio/' + id + '.mp3?v=' + encodeURIComponent(who === 'A' ? rec.voice : rec.voiceB))
       .then((x) => { if (!x.ok) throw new Error(x.status); return x.blob(); })
       .then((b) => { blobs[id] = URL.createObjectURL(b); if (my === tok) return playUrl(blobs[id], r); })
-      .catch(() => { if (my === tok) synth(t); });
-    return true;
+      .catch(() => { if (my === tok) synth(t, who, my); });
+    return done;
   }
-  return synth(t);
+  synth(t, who, my);
+  return done;
+}
+
+export function stopSpeaking() {
+  settle(false);
+  tok++;
+  if (AU) { try { AU.pause(); } catch (e) { /* rien */ } }
+  if (tts.ok) speechSynthesis.cancel();
+}
+
+export function speak(text) {
+  say(text);
+  return canSpeak();
 }
 
 export function speakBtn(text, label = 'Écouter') {
@@ -116,7 +145,7 @@ export const canListen = !!SR;
 // Transcription continue : redémarre seule après un silence, jusqu'à ce qu'on l'arrête.
 export function createRecognizer({ onText, onState, onError }) {
   const r = new SR();
-  r.lang = 'en-GB';
+  r.lang = 'en-US';
   r.continuous = true;
   r.interimResults = true;
   let finalText = '', wanted = false;

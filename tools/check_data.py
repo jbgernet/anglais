@@ -110,14 +110,33 @@ for p in F["pitfalls"]:
         if rx.search(p["right"]):
             err(f"fluency : le détecteur de « {p['id']} » se déclenche sur la bonne phrase")
 
+# Dialogues : deux personnages (a = voix féminine, b = voix masculine), expressions de la séance.
+for fname in index["lessons"]:
+    L = load("data/lessons/" + fname)
+    dg = L.get("dialogue")
+    if not dg:
+        continue
+    lids = {e["id"] for e in L.get("entries", [])}
+    for k in ("title", "a", "b", "lines", "uses"):
+        if k not in dg:
+            err(f"{fname} : dialogue sans « {k} »")
+    for n, line in enumerate(dg.get("lines", []), 1):
+        if line.get("who") not in ("a", "b") or not line.get("text"):
+            err(f"{fname} : réplique {n} du dialogue mal formée")
+        elif line["text"].count("[[") != line["text"].count("]]"):
+            err(f"{fname} : réplique {n} du dialogue : [[…]] mal fermé")
+    for u in dg.get("uses", []):
+        if u not in lids:
+            err(f"{fname} : le dialogue cite l'expression inconnue « {u} »")
+
 # Voix enregistrée : chaque phrase que l'app prononce doit avoir son mp3 (sinon voix de l'appareil).
 sys.path.insert(0, str(ROOT / "tools"))
-from make_audio import texts, fnv
+from make_audio import spoken, key
 try:
     have = set(load("audio/index.json")["ids"])
 except Exception:
     have = set()
-missing = [t for t in texts() if fnv(t) not in have or not (ROOT / "audio" / (fnv(t) + ".mp3")).exists()]
+missing = [t for t, w in spoken() if key(t, w) not in have or not (ROOT / "audio" / (key(t, w) + ".mp3")).exists()]
 if missing:
     err(f"audio : {len(missing)} phrase(s) sans enregistrement (ex. « {missing[0][:60]} ») : lancer python3 tools/make_audio.py")
 

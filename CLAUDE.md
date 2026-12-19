@@ -10,7 +10,7 @@ Je suis francophone, niveau B1-B2. L'interface est en français, le contenu à a
 
 - `index.html`, `css/app.css`, `js/*.js` : l'app (modules ES, aucune dépendance).
   - `js/data.js` charge le contenu ; `js/store.js` la progression ; `js/sync.js` la synchro par Gist.
-  - `js/exercises.js` les exercices ; `js/speak.js` la partie « Parler » ; `js/views.js` accueil, vocabulaire, réglages.
+  - `js/exercises.js` les exercices ; `js/speak.js` la partie « Parler » (`js/dialogue.js` les dialogues) ; `js/views.js` accueil, vocabulaire, réglages.
 - `data/lessons/index.json` : liste ordonnée des fichiers de séance.
 - `data/lessons/NN-titre.json` : une séance de cours (la source des expressions ; l'app les présente par chapitres).
 - `data/chapters.json` : les chapitres, du plus courant et facile au plus rare. Chaque `id` du vocabulaire est dans exactement un chapitre, dans l'ordre d'apprentissage. `reset` : date (ms) de la dernière remise à zéro des statuts.
@@ -18,7 +18,8 @@ Je suis francophone, niveau B1-B2. L'interface est en français, le contenu à a
 - `data/legacy-ids.json` : correspondance avec les identifiants de l'ancien carnet (e001…). Ne pas modifier.
 - `tools/check_data.py` : vérification du contenu, à lancer avant chaque commit.
 - `audio/` : enregistrements mp3 de chaque phrase prononcée, faits par `tools/make_audio.py` avec une voix
-  Google Cloud Text-to-Speech (en-GB Chirp 3 HD). Nom = empreinte FNV-1a du texte (même calcul dans `js/speech.js`).
+  Google Cloud Text-to-Speech (en-US Chirp 3 HD : Aoede, féminine, pour tout ; Charon, masculine, pour Mike dans les dialogues).
+  Nom = empreinte FNV-1a du texte, précédé de « [B] » pour la voix masculine (même calcul dans `js/speech.js`).
   `audio/index.json` liste ceux qui existent ; sans enregistrement, l'app utilise la voix de l'appareil.
 - `sw.js` : fonctionnement hors connexion. Incrémenter `CACHE` (anglais-v2, v3…) quand on change le code.
 
@@ -57,6 +58,10 @@ Je fournis la fiche du cours (PDF ou texte). Pour l'ajouter :
    - `id` : l'expression en minuscules, sans accents ni ponctuation, mots séparés par des tirets.
      Si l'expression existe déjà dans une autre séance, réutiliser le MÊME `id` : l'app fusionne les fiches.
    - `speaking` : les questions d'oral du support, avec les `id` des expressions qu'elles font employer.
+   - `dialogue` : un court dialogue (8 à 10 répliques, anglais oral naturel, B2) entre Sarah (`a`, voix féminine)
+     et Mike (`b`, voix masculine), qui réemploie 10 à 15 expressions de la séance :
+     `{"title", "subtitle", "a": "Sarah", "b": "Mike", "lines": [{"who": "a", "text": "… [[expression]] …"}], "uses": ["id", …]}`.
+     Dans `text`, entourer chaque expression de `[[…]]` (plusieurs paires permises) ; `uses` liste leurs `id`.
 2. Ajouter le nom du fichier à la fin de `data/lessons/index.json`.
 3. Ranger chaque NOUVELLE expression dans `data/chapters.json` : choisir le chapitre qui lui convient et la place selon sa facilité et sa fréquence à l'oral (les plus faciles et courantes d'abord). Ne pas toucher `reset`.
 4. Lancer `python3 tools/make_audio.py` : enregistre avec la voix Google les phrases nouvelles

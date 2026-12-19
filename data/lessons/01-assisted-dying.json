@@ -465,5 +465,70 @@
     "weigh-up"
    ]
   }
- ]
+ ],
+ "dialogue": {
+  "title": "After the documentary",
+  "subtitle": "Last night's documentary on assisted dying",
+  "a": "Sarah",
+  "b": "Mike",
+  "lines": [
+   {
+    "who": "a",
+    "text": "Did you watch that documentary on assisted dying last night? I couldn't stop thinking about it."
+   },
+   {
+    "who": "b",
+    "text": "I did. Honestly, it's such a [[fraught]] subject. I came away with more [[misgivings]] than answers."
+   },
+   {
+    "who": "a",
+    "text": "Same here. But the woman in the film was clearly [[of sound mind]]. Shouldn't she have the [[final say]]?"
+   },
+   {
+    "who": "b",
+    "text": "In theory, yes. What worries me is [[coercion]]. Elderly people might feel like a [[drain]] on their families."
+   },
+   {
+    "who": "a",
+    "text": "That's fair, but there are safeguards. Two doctors have to [[rule out]] any pressure from relatives."
+   },
+   {
+    "who": "b",
+    "text": "Still, no system is [[foolproof]]. There's always a [[loophole]] somewhere."
+   },
+   {
+    "who": "a",
+    "text": "True. But forcing someone to suffer [[indefinitely]] might [[do more harm than good]]."
+   },
+   {
+    "who": "b",
+    "text": "I see your point. I'd just rather [[err on the side of caution]], because the decision is [[irreversible]]."
+   },
+   {
+    "who": "a",
+    "text": "And did you see her son? He looked completely [[caught in the middle]]."
+   },
+   {
+    "who": "b",
+    "text": "Yeah. It must take years to [[come to terms with]] something like that."
+   }
+  ],
+  "uses": [
+   "fraught",
+   "misgivings",
+   "of-sound-mind",
+   "final-say",
+   "coercion",
+   "drain",
+   "rule-out",
+   "foolproof",
+   "loophole",
+   "indefinitely",
+   "do-more-harm-than-good",
+   "err-on-the-side-of-caution",
+   "irreversible",
+   "be-caught-in-the-middle",
+   "come-to-terms-with-sth"
+  ]
+ }
 }

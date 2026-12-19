@@ -1,7 +1,7 @@
 // Chargement du contenu : vocabulaire des cours (un fichier par séance) et aisance à l'oral.
 
 export const DB = {
-  lessons: [],      // {num, label, title, subtitle, speaking:[{q, uses}]} : d'où vient chaque expression
+  lessons: [],      // {num, label, title, subtitle, speaking:[{q, uses}], dialogue} : d'où vient chaque expression
   chapters: [],     // {num, title, subtitle, ids} : l'ordre d'apprentissage, du plus facile au plus rare
   reset: 0,         // date (ms) de la dernière remise à zéro de la progression
   items: new Map(), // id -> item (vocabulaire et mots de liaison)
@@ -32,6 +32,7 @@ export async function loadData() {
       title: L.title,
       subtitle: L.subtitle || '',
       speaking: L.speaking || [],
+      dialogue: L.dialogue || null,
     });
     for (const e of L.entries) {
       const known = DB.items.get(e.id);

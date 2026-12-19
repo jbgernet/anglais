@@ -1,4 +1,4 @@
-// Parler : mots de liaison, astuces, pièges à éviter, prise de parole guidée.
+// Parler : mots de liaison, astuces, pièges à éviter, prise de parole guidée, dialogues (js/dialogue.js).
 
 import { DB, allSpeakingQuestions, lessonName, groupOf } from './data.js';
 import { S, status, priRank, grade, saveSettings } from './store.js';
@@ -6,12 +6,14 @@ import { el, button, link, clear, shuffle, cap1, exNode, chipGroup, toast, annou
 import { speak, speakBtn, canListen, createRecognizer } from './speech.js';
 import { entryNode, keepInView } from './itemview.js';
 import { startExercise } from './exercises.js';
+import { renderDialogues } from './dialogue.js';
 
 export function renderSpeak(view, sub, arg, rerender) {
   if (sub === 'liaisons') return renderLinks(view, rerender);
   if (sub === 'astuces') return renderTips(view);
   if (sub === 'pieges') return renderPitfalls(view, rerender);
   if (sub === 'prise-de-parole') return renderDrill(view, arg, rerender);
+  if (sub === 'dialogues') return renderDialogues(view, arg, rerender);
   renderSpeakHub(view);
 }
 
@@ -24,6 +26,7 @@ function renderSpeakHub(view) {
   view.append(el('p', 'lead', 'Pour gagner en aisance à l’oral : les mots qui relient les idées, les réflexes qui font gagner du temps, les erreurs à éviter, et de l’entraînement à voix haute.'));
   const cards = [
     ['#/parler/prise-de-parole', 'Prendre la parole', 'Répondez à voix haute à une question. L’app transcrit, analyse votre réponse et prépare la correction par Claude.', DB.prompts.length + DB.lessons.reduce((n, l) => n + l.speaking.length, 0) + ' sujets'],
+    ['#/parler/dialogues', 'Dialogues', 'Un court dialogue par cours avec ses expressions, à deux voix : écoutez-le, puis jouez un rôle à voix haute.', DB.lessons.filter((l) => l.dialogue).length + ' dialogues'],
     ['#/parler/liaisons', 'Mots de liaison', 'Les formules qui enchaînent les idées : donner son avis, nuancer, illustrer, gagner du temps…', DB.links.length + ' expressions'],
     ['#/parler/astuces', 'Astuces de langage', 'Des réflexes simples pour parler de façon plus naturelle.', DB.tips.length + ' astuces'],
     ['#/parler/pieges', 'Pièges à éviter', 'Les erreurs typiques des francophones, avec un exercice pour s’en débarrasser.', DB.pitfalls.length + ' pièges'],

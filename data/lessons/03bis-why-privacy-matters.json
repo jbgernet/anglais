@@ -406,5 +406,71 @@
     "endgame"
    ]
   }
- ]
+ ],
+ "dialogue": {
+  "title": "Nothing to hide?",
+  "subtitle": "Talking about Glenn Greenwald's TED Talk",
+  "a": "Sarah",
+  "b": "Mike",
+  "lines": [
+   {
+    "who": "a",
+    "text": "I watched Glenn Greenwald's TED Talk. He says people who claim they [[have nothing to hide]] don't really believe it."
+   },
+   {
+    "who": "b",
+    "text": "Let me [[play devil's advocate]]. If I'm not doing anything wrong, why should I care?"
+   },
+   {
+    "who": "a",
+    "text": "Because when we know we're being watched, we become more [[compliant]]. That's [[the crux of]] his argument."
+   },
+   {
+    "who": "b",
+    "text": "So you're saying surveillance [[breeds]] [[conformity]]?"
+   },
+   {
+    "who": "a",
+    "text": "Exactly. And it's [[insidious]]. It isn't [[overt]] control, it's [[subtle]]."
+   },
+   {
+    "who": "b",
+    "text": "But governments say they need it to [[safeguard]] the public."
+   },
+   {
+    "who": "a",
+    "text": "Sure, but this kind of [[indiscriminate]] surveillance is [[unprecedented]]. And it discourages [[dissent]]."
+   },
+   {
+    "who": "b",
+    "text": "I guess journalists and [[dissidents]] would be the first to suffer."
+   },
+   {
+    "who": "a",
+    "text": "Right. He even offered to read people's emails if they sent him their passwords. Nobody [[took him up on the offer]]."
+   },
+   {
+    "who": "b",
+    "text": "Ha! That says a lot. Okay, you've [[moved the dial]] for me."
+   }
+  ],
+  "uses": [
+   "have-nothing-to-hide",
+   "play-devils-advocate",
+   "compliant",
+   "the-crux-of",
+   "breed",
+   "conformity",
+   "insidious",
+   "overt",
+   "subtle",
+   "safeguard",
+   "indiscriminate",
+   "unprecedented",
+   "dissent",
+   "dissident",
+   "take-someone-up-on-an-offer",
+   "move-the-dial"
+  ]
+ }
 }

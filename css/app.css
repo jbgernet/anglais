@@ -344,3 +344,19 @@ details[open] { display: grid; gap: 10px; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+/* ---------- dialogues ---------- */
+.dl-list { display: grid; gap: 10px; }
+.dl-line { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px 12px; max-width: 92%; display: grid; gap: 4px; }
+.dl-line.who-b { justify-self: end; background: var(--surface-2); }
+.dl-line.now { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+.dl-line.mine .dl-name { color: var(--accent); }
+.dl-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.dl-name { font-size: 13px; letter-spacing: .02em; color: var(--ink-2); }
+.dl-text { margin: 0; line-height: 1.5; }
+.dl-heard { display: grid; gap: 4px; border-top: 1px dashed var(--line); padding-top: 6px; }
+.dl-said { margin: 0; font-size: 14px; color: var(--ink-2); font-style: italic; }
+.dl-check { margin: 0; font-size: 13px; display: flex; flex-wrap: wrap; gap: 4px 8px; }
+.dl-check .ok { color: var(--good-ink); }
+.dl-check .ko { color: var(--bad-ink); }
+.dl-toggle { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink-2); }

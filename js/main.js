@@ -46,7 +46,7 @@ function render() {
 function refreshIfIdle() {
   const [page = '', sub = ''] = parts();
   if (page === 'exercices' && sub) return;
-  if (page === 'parler' && sub === 'prise-de-parole') return;
+  if (page === 'parler' && (sub === 'prise-de-parole' || sub === 'dialogues')) return;
   if (document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return;
   render();
 }
